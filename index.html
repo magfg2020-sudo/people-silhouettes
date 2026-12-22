@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>48 Free People Silhouettes: SVG and PNG in any colour (CC0)</title>
+<meta name="description" content="Free people silhouettes in 24 poses: standing, walking, sitting, talking, pointing and more. Choose a colour and download SVG or transparent PNG. CC0, no account.">
+<link rel="canonical" href="https://magfg2020-sudo.github.io/people-silhouettes/">
+<meta property="og:title" content="48 free people silhouettes">
+<meta property="og:description" content="24 poses, any colour, SVG or transparent PNG. CC0, no account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://magfg2020-sudo.github.io/people-silhouettes/">
+<meta property="og:image" content="https://magfg2020-sudo.github.io/people-silhouettes/addon.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c8321f'/%3E%3Ccircle cx='16' cy='10' r='4.5' fill='%23fff'/%3E%3Cpath d='M8 27c0-7 3-11 8-11s8 4 8 11z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f3f4f7;--ink:#14181f;--soft:#566070;--line:#d3d8e0;--red:#c8321f;--night:#0a0d13;--fig:#14181f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,"Segoe UI",sans-serif}
+.in{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.04;letter-spacing:-.035em;margin:2.6rem 0 .7rem;max-width:18ch;text-wrap:balance}
+h2{font-size:1.5rem;letter-spacing:-.015em;line-height:1.2;margin:0 0 .6rem}
+p{margin:0 0 .9rem;max-width:60ch}
+.lead{color:var(--soft);font-size:1.1rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tools{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line);padding:.8rem 0;margin-top:1.4rem}
+.tools .in{display:flex;flex-wrap:wrap;gap:.7rem 1.1rem;align-items:end}
+.tools label{display:grid;gap:.2rem;font-size:.85rem;color:var(--soft)}
+input,select,button,.btn{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;height:2.5rem;padding:0 .7rem}
+input[type=color]{width:3.6rem;padding:.2rem;cursor:pointer}
+input[type=search]{width:11rem}
+.btn{display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+#count{margin:1rem 0 0;color:var(--soft);font-size:.95rem}
+#grid{list-style:none;margin:0;padding:0 0 3rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:1.6rem .8rem}
+#grid li{display:grid;grid-template-rows:12rem auto auto;text-align:center;min-width:0}
+.fig{display:flex;align-items:end;justify-content:center;border-bottom:1px solid var(--line)}
+.fig svg{display:block;max-width:100%;fill:var(--fig)}
+.name{font-size:.9rem;line-height:1.3;margin:.5rem 0 .4rem}
+.dl{display:flex;gap:.4rem;justify-content:center;align-self:end}
+.dl button{height:2.1rem;font-size:.85rem;font-weight:600;cursor:pointer}
+.dl button:hover{border-color:var(--ink)}
+.dark{background:var(--night);color:#e9edf5;padding:3.5rem 0}
+.dark .in{display:grid;grid-template-columns:3fr 2fr;gap:2.2rem;align-items:center}
+.dark video{width:100%;height:auto;display:block;border-radius:6px}
+.dark p{color:#b3bccb}
+.faq{padding-block:3rem 1rem}.faq h3{font-size:1.02rem;margin:1.3rem 0 .1rem}
+footer{color:var(--soft);font-size:.9rem;padding-block:1.5rem 3rem}
+@media(max-width:48rem){.dark .in{grid-template-columns:1fr}.tools{position:static}#grid{grid-template-columns:repeat(auto-fill,minmax(8rem,1fr))}}
+</style>
+</head>
+<body>
+<header class="in">
+<h1>48 free people silhouettes</h1>
+<p class="lead">A man and a woman in 24 poses each. Choose a colour, then save as SVG or transparent PNG. Free for any use, without an account or credit.</p>
+</header>
+<div class="tools"><div class="in">
+<label>Colour<input type="color" id="color" value="#14181f"></label>
+<label>Person<select id="who"><option value="all">Everybody</option><option value="man">Man</option><option value="woman">Woman</option></select></label>
+<label>Find a pose<input type="search" id="q" placeholder="sitting"></label>
+<label>PNG height<select id="size"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option><option value="4096">4096 px</option></select></label>
+<a class="btn" href="people-silhouettes-svg.zip" download>All 48 as SVG (zip, black)</a>
+</div></div>
+<main>
+<div class="in"><p id="count" role="status"></p><ul id="grid"></ul>
+<noscript><p>The preview needs JavaScript. The zip above works without it.</p></noscript></div>
+<section class="dark"><div class="in">
+<video src="walk.mp4" poster="walk.jpg" width="960" height="540" autoplay muted loop playsinline controls aria-label="Red, white and blue 3D figures walking across a dark stage"></video>
+<div>
+<h2>Need them in 3D, or walking?</h2>
+<p>These silhouettes come from Silhouette People, our add-on for Blender. It puts the same people into your 3D scene, alone or as a crowd, and makes them walk.</p>
+<p>24 poses, 4 body types, any colour. For Blender 4.2 and newer, $9 once.</p>
+<a class="btn red" href="https://verumcog.gumroad.com/l/silhouette-people">See Silhouette People</a>
+</div></div></section>
+<section class="faq in">
+<h2>Questions</h2>
+<h3>Can I use them in paid work?</h3><p>Yes. They are released under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>: print, video, websites, architecture drawings, logos, games, also for clients.</p>
+<h3>Which file should I take?</h3><p>SVG stays sharp at every size and opens in Illustrator, Inkscape, Figma and most CAD and design programs. PNG is easier for slides, documents and video.</p>
+<h3>Are all people the same scale?</h3><p>Yes, in the SVG files. Put several into one drawing without resizing them and a sitting person fits next to a standing one. PNG files all get the height you choose, so there the scale differs.</p>
+<h3>Where do they come from?</h3><p>They were rendered from our own 3D figures and traced. The code was written with the help of AI. The page saves nothing about you.</p>
+</section>
+</main>
+<footer class="in">Also free: <a href="https://magfg2020-sudo.github.io/bulk-domain-checker/">check 200 domain names at once</a>. Source: <a href="https://github.com/magfg2020-sudo/people-silhouettes">GitHub</a>.</footer>
+<script type="module">
+import { SHAPES } from './shapes.js'; import { toSvg, filter } from './svg.js';
+const $ = (id) => document.getElementById(id); const NS = 'http://www.w3.org/2000/svg';
+const save = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
+const svgBlob = (s, h) => new Blob([toSvg(s, $('color').value, h)], { type: 'image/svg+xml' });
+async function png(s) {
+  const url = URL.createObjectURL(svgBlob(s, +$('size').value)); const im = new Image();
+  try { im.src = url; await im.decode(); const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0);
+    const b = await new Promise((r) => c.toBlob(r, 'image/png')); if (!b) throw new Error('empty'); save(b, s.id + '.png');
+  } catch { $('count').textContent = 'This browser could not make the PNG. Try a smaller height or take the SVG.'; } finally { URL.revokeObjectURL(url); }
+}
+const button = (text, label, run) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.setAttribute('aria-label', label); b.onclick = run; return b; };
+function draw() {
+  const list = filter(SHAPES, $('who').value, $('q').value);
+  $('count').textContent = list.length ? `${list.length} ${list.length === 1 ? 'silhouette' : 'silhouettes'}` : 'No pose with that name. Try walking, sitting or phone.';
+  $('grid').replaceChildren(...list.map((s) => {
+    const li = document.createElement('li'), fig = document.createElement('div'), svg = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'), n = document.createElement('p'), d = document.createElement('div');
+    const title = `${s.who === 'man' ? 'Man' : 'Woman'}: ${s.pose.toLowerCase()}`;
+    fig.className = 'fig'; n.className = 'name'; d.className = 'dl'; n.textContent = title;
+    svg.setAttribute('viewBox', `0 0 ${s.w} ${s.h}`); svg.setAttribute('width', (s.w * 0.2).toFixed(1)); svg.setAttribute('height', (s.h * 0.2).toFixed(1)); svg.setAttribute('aria-hidden', 'true');
+    p.setAttribute('d', s.d); p.setAttribute('fill-rule', 'evenodd'); svg.append(p); fig.append(svg);
+    d.append(button('SVG', `Save ${title} as SVG`, () => save(svgBlob(s, s.h), s.id + '.svg')), button('PNG', `Save ${title} as PNG`, () => png(s)));
+    li.append(fig, n, d); return li;
+  }));
+}
+$('color').oninput = () => document.documentElement.style.setProperty('--fig', $('color').value);
+$('who').onchange = draw; $('q').oninput = draw; $('color').oninput(); draw();
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { const v = document.querySelector('video'); v.autoplay = false; v.pause(); }
+</script>
+</body>
+</html>
