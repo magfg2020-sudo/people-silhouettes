@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silhouette People: guide to the Blender add-on</title>
+<meta name="description" content="How to install and use Silhouette People in Blender 4.2 and newer: posed people, crowds on stairs and terrain, walking people, and where to get help.">
+<link rel="canonical" href="https://magfg2020-sudo.github.io/people-silhouettes/guide.html">
+<style>
+body{margin:0;background:#f3f4f7;color:#14181f;font:1rem/1.6 system-ui,"Segoe UI",sans-serif}
+main{max-width:44rem;margin:0 auto;padding:0 1.25rem 4rem}
+h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.1;letter-spacing:-.03em;margin:2.4rem 0 .6rem}
+h2{font-size:1.35rem;margin:2.2rem 0 .5rem}
+img{width:100%;height:auto;border-radius:6px;margin:1rem 0}
+li{margin:.35rem 0}a{color:#a92817}
+:focus-visible{outline:3px solid #c8321f;outline-offset:2px}
+</style>
+</head>
+<body><main>
+<h1>Silhouette People: guide</h1>
+<p>A Blender add-on (4.2 and newer) for posed people, crowds and walkers. Version 1.1.</p>
+<img src="stands.jpg" width="1100" height="619" alt="A crowd of white and blue figures on the steps of an amphitheatre around two red figures">
+<h2>Install</h2>
+<ol><li>Keep the zip file as it is. Do not unpack it.</li><li>Drag it into an open Blender window and confirm. Or use Edit &gt; Preferences &gt; Get Extensions &gt; arrow at the top right &gt; Install from Disk.</li><li>Move the mouse over the 3D view, press N and open the tab <b>People</b>.</li></ol>
+<h2>Your first scene</h2>
+<ol><li>Look &gt; <b>Dark Stage</b> adds a floor, a light and the glow.</li><li>Crowd &gt; Layout "Ring", Look at "The centre", then <b>Add Crowd</b>.</li><li>Choose another colour and pose under Person, then <b>Add Person</b>.</li><li>Press F12 to render.</li></ol>
+<h2>One person</h2>
+<ul><li><b>Add Person</b> puts one at the 3D cursor (Shift + right click moves it).</li><li><b>Place with Clicks</b>: click where somebody should stand. Right click or Esc stops.</li><li><b>Different people</b> gives each new person a random body, pose, clothes and direction.</li><li><b>With bones</b> lets you bend a figure: select its bones, then Ctrl + Tab for Pose Mode. Without bones it is lighter.</li><li><b>Drop to Floor</b> puts selected people on whatever is below them.</li></ul>
+<h2>Crowds on stairs, stands and terrain</h2>
+<ul><li><b>Stand on</b>: choose an object, and the crowd stands on its surface.</li><li>Layout <b>All over an object</b> fills it from edge to edge, with nobody closer than Distance and nobody where the ceiling is lower than 1.9 m.</li><li>Crowds without bones share their shapes, so hundreds stay light.</li></ul>
+<h2>Walking</h2>
+<ul><li><b>Make Selected Walk</b> works on any figure and on crowds, up to 100 people at a time. Figures without bones get them.</li><li>It starts at the current frame and repeats without end.</li><li>Walkers go straight ahead. They do not follow hills or climb stairs.</li></ul>
+<h2>If something looks wrong</h2>
+<ul><li><b>No glow:</b> it appears in the render, not in the normal 3D view.</li><li><b>Pale colours:</b> set Render Properties &gt; Color Management &gt; View to "Standard".</li><li><b>Bulky robes:</b> robes are made for standing and walking, not kneeling.</li></ul>
+<h2>What it does not do</h2>
+<p>The figures have no faces or fingers, and walking is the only animation.</p>
+<h2>Help</h2>
+<p>Report a problem on <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">GitHub</a>. Say which Blender version you use and what you pressed.</p>
+<h2>Licence</h2>
+<p>The add-on is free software under the GNU GPL 3 or later. What you make with it is yours, also for paid work. The code was written with the help of AI and is tested in Blender 4.2 and 5.2. It does not use the internet.</p>
+</main></body>
+</html>
