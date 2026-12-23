@@ -9,8 +9,8 @@ h2{font-size:1.35rem;margin:2.2rem 0 .5rem}
 img{width:100%;height:auto;border-radius:6px;margin:1rem 0}
 li{margin:.4rem 0}a{color:#a92817}.box{background:#fff;border-radius:8px;padding:.2rem 1.2rem .6rem;margin:2rem 0}
 :focus-visible{outline:3px solid #c8321f;outline-offset:2px}'''
-def page(file, title, desc, img, alt, body):
-    ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": title, "description": desc, "image": B + img, "datePublished": "2026-12-23"})
+def page(file, title, desc, img, alt, body, day='2026-12-24'):
+    ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": title, "description": desc, "image": B + img, "datePublished": day})
     open(file, 'w', encoding='utf8', newline='\n').write(f'''<!doctype html>
 <html lang="en">
 <head>
@@ -58,7 +58,7 @@ page('fence-on-hills.html', 'Blender: a fence that follows hills with upright po
 </ul>
 <div class="box"><h2>Without nodes</h2>
 <p><a href="https://github.com/magfg2020-sudo/railings-fences">Railings and Fences</a> is our free add-on for this. Click from corner to corner, choose your terrain under <i>Stand on</i>, and pick one of six styles. It puts a post on every corner and keeps handrails right on stairs. No gates.</p></div>
-''')
+''', '2026-12-23')
 
 page('crowd-on-stairs.html', 'Blender: fill stairs or stands with a crowd', 'Put people on stairs, stands or a stadium in Blender with Geometry Nodes: only on the steps, never too close together. Steps and a free .blend file.', 'img/howto-crowd.jpg', '', '''
 <p>Scatter people over stairs and some of them end up on the front of the steps. Two settings fix that and stop them from overlapping: use only faces that point up, and keep a smallest distance between people.</p>
@@ -84,4 +84,60 @@ page('crowd-on-stairs.html', 'Blender: fill stairs or stands with a crowd', 'Put
 <div class="box"><h2>Without nodes, or with walking people</h2>
 <p><a href="https://github.com/magfg2020-sudo/scale-people">Scale People</a> (free) places single people with clicks at true height. The five figures in the file come from it.</p>
 <p><a href="https://verumcog.gumroad.com/l/silhouette-people">Silhouette People</a> ($9) fills stairs, stands and terrain in one step and leaves out places where the ceiling is too low. It has 24 poses, colours, bones and a walk. The figures have no faces. <a href="guide.html">Read the guide first.</a></p></div>
+''', '2026-12-23')
+
+page('railing-on-stairs.html', 'Blender: a railing on straight or curved stairs', 'Put a railing on stairs in Blender with one bar on every step, all upright. An Array for straight stairs, Geometry Nodes for curved ones. Free .blend file.', 'img/howto-stairs.jpg', '', '''
+<p>Bend a railing up the stairs with a Curve modifier and the bars lean. Keep the bars and the handrail apart instead: stand one upright bar on every step, then run the handrail along their tops.</p>
+<img src="img/howto-stairs.jpg" width="1200" height="675" alt="A straight and a curved staircase in Blender, each with upright black bars and a wooden handrail">
+<p><a href="files/railing-on-stairs.blend" download>Download the .blend file</a> (0.3 MB, Blender 4.2 or newer, free for any use). It holds both staircases with 14 steps of 17 cm.</p>
+<h2>Straight stairs: an Array</h2>
+<ol>
+<li>Model one bar, 0.9 m high, and stand it in the middle of the first step.</li>
+<li>Add an Array modifier. Set the count to the number of steps. Switch Relative Offset off and Constant Offset on.</li>
+<li>Type in the depth and the height of one step, here Y 0.28 m and Z 0.17 m. Every bar now stands on its own step.</li>
+<li>For the handrail, draw a curve with two points: the top of the first bar and the top of the last one. Give it thickness under Data, Geometry, Bevel, Depth.</li>
+</ol>
+<h2>Curved stairs: Geometry Nodes</h2>
+<p>Draw a curve that climbs the stairs. It starts in the middle of the first step, ends in the middle of the last one, and lies at the height of the steps there. Then add a Geometry Nodes modifier to it.</p>
+<ol>
+<li><b>One point for each step.</b> Resample Curve, mode Count, with the number of steps.</li>
+<li><b>Stand the bars.</b> Instance on Points with a Cylinder, moved up by half its height with Transform Geometry. Leave Rotation empty. That is what keeps the bars upright.</li>
+<li><b>Add the handrail.</b> Use the curve from before Resample Curve, so that the handrail stays smooth. Curve to Mesh with a small Curve Circle as the profile, then Transform Geometry to move it up by the height of the bars.</li>
+<li><b>Finish.</b> Join Geometry, with Set Material on each part.</li>
+</ol>
+<h2>If it goes wrong</h2>
+<ul>
+<li><b>Bars float or sink more and more:</b> the ends of the curve are not in the middle of the first and last step, or the count is wrong.</li>
+<li><b>Bars drift even though both ends are right:</b> Resample Curve divides the length evenly. The steps have to be equal, and the curve has to climb evenly.</li>
+<li><b>The Array moves too far:</b> the object has a scale. Apply it with Ctrl + A, Scale.</li>
+<li><b>Two bars for each step:</b> double the number, but then every second bar needs its own height. It is easier to copy the first bar on the same step and give the copy its own Array.</li>
+</ul>
+<div class="box"><h2>Without nodes</h2>
+<p><a href="https://github.com/magfg2020-sudo/railings-fences">Railings and Fences</a> is our free add-on. Click from corner to corner and choose your stairs under <i>Stand on</i>. Handrails stay straight over the steps, and there are six styles.</p></div>
+''')
+
+page('walk-forward.html', 'Blender: a walk cycle that keeps going and does not slide', 'A looping walk in Blender that jumps back to the start or slides over the floor: how to move it forwards without end, at the right speed. Free .blend file.', 'img/howto-walk.jpg', '', '''
+<p>Repeat a walk cycle and the character jumps back to the start each time. Move it by hand instead and the feet slide. Both go away when the steps and the movement are kept apart and share one number: how far the character gets in one cycle.</p>
+<img src="img/howto-walk.jpg" width="1200" height="675" alt="Nine moments of one walk next to each other; the feet of neighbouring figures share the same place on the floor">
+<p><a href="files/walk-forward.blend" download>Download the .blend file</a> (0.3 MB, Blender 4.2 or newer, free for any use). It holds a simple figure with bones that walks on without end. Press the space bar.</p>
+<h2>Set it up</h2>
+<ol>
+<li><b>Let the character walk on the spot.</b> The bones only do the steps. In the last frame the pose is the same as in the first. In the file one cycle takes 28 frames, which is two steps.</li>
+<li><b>Repeat the steps.</b> Select all bones. In the Graph Editor choose Channel, Extrapolation Mode, Make Cyclic.</li>
+<li><b>Measure one cycle.</b> While a foot stands on the floor, see how far it moves back between two frames. Multiply that by the number of frames in the cycle. In the file it is 5 cm for each frame, so 1.40 m for 28 frames.</li>
+<li><b>Move the whole character.</b> In Object Mode set a Location key at the start of the cycle. One cycle later, move the armature ahead by that distance and set the second key.</li>
+<li><b>Let it go on.</b> Select these two keys in the Graph Editor. Press T and choose Linear, then Shift + E and choose Linear Extrapolation.</li>
+</ol>
+<h2>If the movement is already inside the cycle</h2>
+<p>Downloaded animations often move the hips or a root bone forwards. Then you do not need the object keys. In the Graph Editor select only the curve that goes forwards and give it a Cycles modifier with After set to <b>Repeat with Offset</b>. All other curves stay on Repeat Motion. With Repeat Motion on the forward curve, the character jumps back.</p>
+<h2>If it goes wrong</h2>
+<ul>
+<li><b>Feet slide backwards:</b> the character moves too slowly. Make the distance longer. If they slide forwards, make it shorter.</li>
+<li><b>Feet slide only in some frames:</b> the standing foot does not move back evenly in the cycle itself. No distance can repair that. Correct the foot in the cycle.</li>
+<li><b>It speeds up and slows down:</b> the Location keys are still Bezier. Set them to Linear.</li>
+<li><b>It stops after one cycle:</b> the Extrapolation of the Location curves is Constant.</li>
+<li><b>It walks into the wrong direction after turning:</b> the keys hold a place in the scene, not a direction. Parent the armature to an Empty and turn the Empty.</li>
+</ul>
+<div class="box"><h2>A whole crowd at once</h2>
+<p>The figure in the file comes from <a href="https://verumcog.gumroad.com/l/silhouette-people">Silhouette People</a> ($9). Its button <i>Make Selected Walk</i> does all of this for up to 100 people at a time, each a little out of step with the others. They walk straight ahead on flat ground and have no faces. <a href="guide.html">Read the guide first.</a></p></div>
 ''')

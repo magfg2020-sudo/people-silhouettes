@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender: a walk cycle that keeps going and does not slide</title>
+<meta name="description" content="A looping walk in Blender that jumps back to the start or slides over the floor: how to move it forwards without end, at the right speed. Free .blend file.">
+<link rel="canonical" href="https://magfg2020-sudo.github.io/people-silhouettes/walk-forward.html">
+<meta property="og:title" content="Blender: a walk cycle that keeps going and does not slide">
+<meta property="og:image" content="https://magfg2020-sudo.github.io/people-silhouettes/img/howto-walk.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Blender: a walk cycle that keeps going and does not slide", "description": "A looping walk in Blender that jumps back to the start or slides over the floor: how to move it forwards without end, at the right speed. Free .blend file.", "image": "https://magfg2020-sudo.github.io/people-silhouettes/img/howto-walk.jpg", "datePublished": "2026-12-24"}</script>
+<style>
+body{margin:0;background:#f3f4f7;color:#14181f;font:1rem/1.6 system-ui,"Segoe UI",sans-serif}
+main{max-width:44rem;margin:0 auto;padding:0 1.25rem 4rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.12;letter-spacing:-.03em;margin:2.4rem 0 .6rem}
+h2{font-size:1.35rem;margin:2.2rem 0 .5rem}
+img{width:100%;height:auto;border-radius:6px;margin:1rem 0}
+li{margin:.4rem 0}a{color:#a92817}.box{background:#fff;border-radius:8px;padding:.2rem 1.2rem .6rem;margin:2rem 0}
+:focus-visible{outline:3px solid #c8321f;outline-offset:2px}
+</style>
+</head>
+<body><main>
+<h1>Blender: a walk cycle that keeps going and does not slide</h1>
+<p>Repeat a walk cycle and the character jumps back to the start each time. Move it by hand instead and the feet slide. Both go away when the steps and the movement are kept apart and share one number: how far the character gets in one cycle.</p>
+<img src="img/howto-walk.jpg" width="1200" height="675" alt="Nine moments of one walk next to each other; the feet of neighbouring figures share the same place on the floor">
+<p><a href="files/walk-forward.blend" download>Download the .blend file</a> (0.3 MB, Blender 4.2 or newer, free for any use). It holds a simple figure with bones that walks on without end. Press the space bar.</p>
+<h2>Set it up</h2>
+<ol>
+<li><b>Let the character walk on the spot.</b> The bones only do the steps. In the last frame the pose is the same as in the first. In the file one cycle takes 28 frames, which is two steps.</li>
+<li><b>Repeat the steps.</b> Select all bones. In the Graph Editor choose Channel, Extrapolation Mode, Make Cyclic.</li>
+<li><b>Measure one cycle.</b> While a foot stands on the floor, see how far it moves back between two frames. Multiply that by the number of frames in the cycle. In the file it is 5 cm for each frame, so 1.40 m for 28 frames.</li>
+<li><b>Move the whole character.</b> In Object Mode set a Location key at the start of the cycle. One cycle later, move the armature ahead by that distance and set the second key.</li>
+<li><b>Let it go on.</b> Select these two keys in the Graph Editor. Press T and choose Linear, then Shift + E and choose Linear Extrapolation.</li>
+</ol>
+<h2>If the movement is already inside the cycle</h2>
+<p>Downloaded animations often move the hips or a root bone forwards. Then you do not need the object keys. In the Graph Editor select only the curve that goes forwards and give it a Cycles modifier with After set to <b>Repeat with Offset</b>. All other curves stay on Repeat Motion. With Repeat Motion on the forward curve, the character jumps back.</p>
+<h2>If it goes wrong</h2>
+<ul>
+<li><b>Feet slide backwards:</b> the character moves too slowly. Make the distance longer. If they slide forwards, make it shorter.</li>
+<li><b>Feet slide only in some frames:</b> the standing foot does not move back evenly in the cycle itself. No distance can repair that. Correct the foot in the cycle.</li>
+<li><b>It speeds up and slows down:</b> the Location keys are still Bezier. Set them to Linear.</li>
+<li><b>It stops after one cycle:</b> the Extrapolation of the Location curves is Constant.</li>
+<li><b>It walks into the wrong direction after turning:</b> the keys hold a place in the scene, not a direction. Parent the armature to an Empty and turn the Empty.</li>
+</ul>
+<div class="box"><h2>A whole crowd at once</h2>
+<p>The figure in the file comes from <a href="https://verumcog.gumroad.com/l/silhouette-people">Silhouette People</a> ($9). Its button <i>Make Selected Walk</i> does all of this for up to 100 people at a time, each a little out of step with the others. They walk straight ahead on flat ground and have no faces. <a href="guide.html">Read the guide first.</a></p></div>
+<p><a href="blender.html">All our Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. This page and the node setup were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.</p>
+</main></body>
+</html>
