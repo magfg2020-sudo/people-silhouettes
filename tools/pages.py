@@ -417,6 +417,7 @@ page('scale-walls-3d-print.html', 'Scale wall and roof maker: brick, stone and t
 <h2>Print it</h2>
 <ul>
 <li><b>Supports:</b> off. 0.2 mm layers, or 0.1 mm for finer roof tiles.</li>
+<li><b>Time:</b> about 16 minutes and 5 g of PLA for one gable end of the H0 house, as worked out by EasyPrint for a Prusa CORE One.</li>
 <li><b>Thin joints:</b> turn on the slicer's thin wall setting (Arachne).</li>
 <li><b>Joints in another colour:</b> change the filament at the layer where the plate ends, after the thickness you chose.</li>
 </ul>
