@@ -286,7 +286,7 @@ page('scale-people-3d-print.html', 'Flat scale people to 3D print: STL at any sc
 <ul>
 <li>A stand is 3 mm high, so the feet are 3 mm above the ground of your model. Leave the stand away and glue the tab into a slot if that matters.</li>
 <li>Limbs are a little thicker than in reality, 4 mm on every side for large figures and 20 mm from 1:60 down. Without that they would break.</li>
-<li>The files are checked by computer: every part is closed and no line is missing. We have not printed them ourselves yet. <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us how it went.</a></li>
+<li>The files are checked by computer: every part is closed and no line is missing. In Prusa's EasyPrint, 12 people at 1:50 with stands come to 39 minutes and 12 g on a CORE One. We have not printed them ourselves yet. <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us how it went.</a></li>
 </ul>
 <div class="box"><h2>No 3D printer?</h2>
 <p><a href="scale-people-to-print.html">Make a paper sheet or a laser file</a> of the same people. For the drawings there are <a href="people-cad-blocks.html">free CAD blocks</a> and the larger pack <a href="https://verumcog.gumroad.com/l/scale-people-pack">340 Scale People</a> ($7), as DXF, SVG and PNG.</p></div>
@@ -350,7 +350,7 @@ page('scale-fences-3d-print.html', 'Scale fence and railing maker: STL to 3D pri
 <h2>What to know</h2>
 <ul>
 <li>A printer cannot make bars as thin as real ones at small scales. No part is thinner than 0.45 mm (0.28 mm for a fine nozzle), so small fences have thicker and fewer bars than real ones.</li>
-<li>The files are checked by computer: every part is closed. We have not printed them ourselves yet. <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us how it went.</a></li>
+<li>The files are checked by computer: every part is closed. In Prusa's EasyPrint, 20 m of iron fence at 1:87 comes to 9 minutes and 2 g on a CORE One, with every bar there. We have not printed them ourselves yet. <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us how it went.</a></li>
 </ul>
 <div class="box"><h2>Also for your model</h2>
 <p><a href="scale-people-3d-print.html">Flat people at the same scale</a>, free as well. For drawings there is the larger pack <a href="https://verumcog.gumroad.com/l/scale-people-pack">340 Scale People</a> ($7), as DXF, SVG and PNG.</p></div>
