@@ -53,6 +53,8 @@ li{margin:.4rem 0}.cols{columns:2 17rem}a{color:#a92817}.box{background:#fff;bor
 <li>Lines are red and 0.1 mm wide. Change colour and width if your cutter wants something else.</li>
 <li>Wrists get thin: about 1 mm at 1:50 and half of that at 1:100. Cut one test figure first. For 1:100 and smaller, card works better than wood.</li>
 </ul>
+<h2>3D printing</h2>
+<p><a href="scale-people-3d-print.html">Make an STL of the same people</a>, flat and with small stands, at any scale from 1:8 to 1:120.</p>
 <h2>How high is a person at my scale?</h2>
 <table><tr><th>Scale</th><th>Man, 1.80 m</th><th>Woman, 1.68 m</th></tr>
 <tr><td>1:10</td><td>180 mm</td><td>168 mm</td></tr><tr><td>1:20</td><td>90 mm</td><td>84 mm</td></tr><tr><td>1:25</td><td>72 mm</td><td>67 mm</td></tr><tr><td>1:33</td><td>54 mm</td><td>50 mm</td></tr><tr><td>1:50</td><td>36 mm</td><td>34 mm</td></tr><tr><td>1:75</td><td>24 mm</td><td>22 mm</td></tr><tr><td>1:87</td><td>21 mm</td><td>19 mm</td></tr><tr><td>1:100</td><td>18 mm</td><td>17 mm</td></tr><tr><td>1:200</td><td>9 mm</td><td>8 mm</td></tr></table>
@@ -86,6 +88,6 @@ $('pdf').onclick = () => save(toPdf(sheet, $('style').value), 'application/pdf',
 $('more').onclick = () => { start = sheet.next || start + 1; draw(); };
 $('f').onsubmit = (e) => e.preventDefault(); $('f').oninput = (e) => { if (e.target.id === 'group') start = 0; draw(); }; draw();
 </script>
-<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. This page and the sheet maker were made with the help of AI. Nothing you choose leaves your computer.</p>
+<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. This page and the sheet maker were made with the help of AI. Nothing you choose leaves your computer.</p>
 </main></body>
 </html>
