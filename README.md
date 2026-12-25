@@ -1,10 +1,11 @@
 # People silhouettes
 
-48 free people silhouettes: a man and a woman in 24 poses. SVG or transparent PNG, in any colour.
+48 free people silhouettes: a man and a woman in 24 poses. SVG or transparent PNG in any colour, and DXF at true size for CAD.
 
 **Use them here: https://magfg2020-sudo.github.io/people-silhouettes/**
 
 - [Download all as SVG](people-silhouettes-svg.zip) (black)
+- [Download all as DXF](people-silhouettes-dxf.zip), with six plan views: [people CAD blocks](https://magfg2020-sudo.github.io/people-silhouettes/people-cad-blocks.html)
 - Licence: CC0. Use them for anything, also commercially, without credit.
 - All SVG files share one scale, so people fit together in one drawing.
 

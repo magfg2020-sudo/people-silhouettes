@@ -7,7 +7,7 @@ main{max-width:44rem;margin:0 auto;padding:0 1.25rem 4rem}
 h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.12;letter-spacing:-.03em;margin:2.4rem 0 .6rem}
 h2{font-size:1.35rem;margin:2.2rem 0 .5rem}
 img{width:100%;height:auto;border-radius:6px;margin:1rem 0}
-li{margin:.4rem 0}a{color:#a92817}.box{background:#fff;border-radius:8px;padding:.2rem 1.2rem .6rem;margin:2rem 0}
+li{margin:.4rem 0}.cols{columns:2 17rem}a{color:#a92817}.box{background:#fff;border-radius:8px;padding:.2rem 1.2rem .6rem;margin:2rem 0}
 :focus-visible{outline:3px solid #c8321f;outline-offset:2px}'''
 def page(file, title, desc, img, alt, body, day='2026-12-24'):
     ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": title, "description": desc, "image": B + img, "datePublished": day})
@@ -141,3 +141,40 @@ page('walk-forward.html', 'Blender: a walk cycle that keeps going and does not s
 <div class="box"><h2>A whole crowd at once</h2>
 <p>The figure in the file comes from <a href="https://verumcog.gumroad.com/l/silhouette-people">Silhouette People</a> ($9). Its button <i>Make Selected Walk</i> does all of this for up to 100 people at a time, each a little out of step with the others. They walk straight ahead on flat ground and have no faces. <a href="guide.html">Read the guide first.</a></p></div>
 ''')
+
+def dxf_links():
+    n = {}
+    for f in sorted(os.listdir('dxf')):
+        a = f[:-4]
+        if a == 'all-people': continue
+        who, pose = a.split('-', 1); key = pose[:-5].replace('-', ' ').capitalize() + ', from above' if pose.endswith('-plan') else pose.replace('-', ' ').capitalize()
+        n.setdefault(key, []).append(f'<a href="dxf/{f}" download aria-label="{key}, {who}, DXF">{who}</a>')
+    return '\n'.join(f'<li>{k}: {", ".join(v)}</li>' for k, v in sorted(n.items()))
+
+page('people-cad-blocks.html', 'Free people CAD blocks: 54 figures in DXF at true size', '54 free people for sections, elevations and floor plans. DXF in millimetres with outline and fill on separate layers. CC0, no account.', 'img/cad-people.png', '', f"""
+<p>A man and a woman in 24 poses for sections and elevations, and six figures seen from above for floor plans. Drawn at true size in millimetres. Free for any use, paid work included, without credit or an account.</p>
+<img src="img/cad-people.png" width="1800" height="1302" alt="46 standing, walking and sitting people in black, and six people seen from above in red">
+<p><a href="people-silhouettes-dxf.zip" download><b>Download all as DXF</b></a> (zip, 0.7 MB). Inside: one file for each figure, and <i>all-people.dxf</i> with every figure as a named block.</p>
+<h2>Put them into your drawing</h2>
+<ul>
+<li><b>AutoCAD:</b> type INSERT, choose Browse, set the file type to DXF and pick a figure. Or open <i>all-people.dxf</i> and copy what you need with Ctrl + C.</li>
+<li><b>Other CAD programs:</b> open or import the DXF. The format is AutoCAD 2000 DXF, an old version on purpose, so that most programs can read it.</li>
+<li><b>Laser cutter:</b> use only the layer PEOPLE-OUTLINE. Every line is closed. For a 1:50 model scale to 0.02, for 1:100 to 0.01.</li>
+</ul>
+<h2>What to know</h2>
+<ul>
+<li><b>Size:</b> the man is 1.80 m, the woman 1.68 m. Sitting people sit at the height of a normal chair, about 45 cm.</li>
+<li><b>Insertion point:</b> on the floor, in the middle of the figure. In plan, the middle of the figure.</li>
+<li><b>Layers:</b> PEOPLE-OUTLINE holds the line, PEOPLE-FILL the solid fill. Freeze one to keep only the other.</li>
+<li><b>A figure is 1000 times too big:</b> your drawing is in metres and the program ignored the unit. Scale by 0.001.</li>
+<li><b>You need DWG:</b> open the DXF in AutoCAD and save it as DWG.</li>
+</ul>
+<h2>Single figures</h2>
+<ul class="cols">
+{dxf_links()}
+</ul>
+<p>Need PNG or SVG in a colour? Take them from the <a href="./">silhouettes page</a>.</p>
+<div class="box"><h2>Need more people?</h2>
+<img src="img/scale-pack.png" width="1920" height="1080" loading="lazy" alt="Section through a two-storey building with people of the pack on stairs, a gallery and a bench">
+<p><a href="https://verumcog.gumroad.com/l/scale-people-pack">340 Scale People</a> is our paid pack ($7): also a heavy man and a child, each pose from up to five sides, and 44 figures for plans. As DXF, SVG and PNG. The same simple style, without faces.</p></div>
+""", '2026-12-25')

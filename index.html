@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>48 Free People Silhouettes: SVG and PNG in any colour (CC0)</title>
-<meta name="description" content="Free people silhouettes in 24 poses: standing, walking, sitting, talking, pointing and more. Choose a colour and download SVG or transparent PNG. CC0, no account.">
+<title>48 Free People Silhouettes: SVG, PNG and DXF (CC0)</title>
+<meta name="description" content="Free people silhouettes in 24 poses: standing, walking, sitting, talking, pointing and more. Download SVG, transparent PNG in any colour, or DXF for CAD. CC0, no account.">
 <link rel="canonical" href="https://magfg2020-sudo.github.io/people-silhouettes/">
 <meta property="og:title" content="48 free people silhouettes">
 <meta property="og:description" content="24 poses, any colour, SVG or transparent PNG. CC0, no account.">
@@ -38,8 +38,8 @@ input[type=search]{width:11rem}
 .fig svg{display:block;max-width:100%;fill:var(--fig)}
 .name{font-size:.9rem;line-height:1.3;margin:.5rem 0 .4rem}
 .dl{display:flex;gap:.4rem;justify-content:center;align-self:end}
-.dl button{height:2.1rem;font-size:.85rem;font-weight:600;cursor:pointer}
-.dl button:hover{border-color:var(--ink)}
+.dl button,.dl .btn{height:2.1rem;padding:0 .5rem;font-size:.85rem;font-weight:600;cursor:pointer}
+.dl button:hover,.dl .btn:hover{border-color:var(--ink)}
 .dark{background:var(--night);color:#e9edf5;padding:3.5rem 0}
 .dark .in{display:grid;grid-template-columns:3fr 2fr;gap:2.2rem;align-items:center}
 .dark video{width:100%;height:auto;display:block;border-radius:6px}
@@ -52,7 +52,7 @@ footer{color:var(--soft);font-size:.9rem;padding-block:1.5rem 3rem}
 <body>
 <header class="in">
 <h1>48 free people silhouettes</h1>
-<p class="lead">A man and a woman in 24 poses each. Choose a colour, then save as SVG or transparent PNG. Free for any use, without an account or credit.</p>
+<p class="lead">A man and a woman in 24 poses each. Choose a colour, then save as SVG or transparent PNG, or take the DXF for CAD. Free for any use, without an account or credit.</p>
 </header>
 <div class="tools"><div class="in">
 <label>Colour<input type="color" id="color" value="#14181f"></label>
@@ -60,6 +60,7 @@ footer{color:var(--soft);font-size:.9rem;padding-block:1.5rem 3rem}
 <label>Find a pose<input type="search" id="q" placeholder="sitting"></label>
 <label>PNG height<select id="size"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option><option value="4096">4096 px</option></select></label>
 <a class="btn" href="people-silhouettes-svg.zip" download>All 48 as SVG (zip, black)</a>
+<a class="btn" href="people-silhouettes-dxf.zip" download>All as DXF (zip)</a>
 </div></div>
 <main>
 <div class="in"><p id="count" role="status"></p><ul id="grid"></ul>
@@ -76,12 +77,12 @@ footer{color:var(--soft);font-size:.9rem;padding-block:1.5rem 3rem}
 <section class="faq in">
 <h2>Questions</h2>
 <h3>Can I use them in paid work?</h3><p>Yes. They are released under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>: print, video, websites, architecture drawings, logos, games, also for clients.</p>
-<h3>Which file should I take?</h3><p>SVG stays sharp at every size and opens in Illustrator, Inkscape, Figma and most CAD and design programs. PNG is easier for slides, documents and video.</p>
+<h3>Which file should I take?</h3><p>SVG stays sharp at every size and opens in Illustrator, Inkscape, Figma and most design programs. PNG is easier for slides, documents and video. DXF is for CAD: the people have their true size in millimetres. More about that on the page <a href="people-cad-blocks.html">people CAD blocks</a>.</p>
 <h3>Are all people the same scale?</h3><p>Yes, in the SVG files. Put several into one drawing without resizing them and a sitting person fits next to a standing one. PNG files all get the height you choose, so there the scale differs.</p>
 <h3>Where do they come from?</h3><p>They were rendered from our own 3D figures and traced. The code was written with the help of AI. The page saves nothing about you.</p>
 </section>
 </main>
-<footer class="in"><a href="blender.html">Our Blender add-ons</a>. Also free: <a href="https://magfg2020-sudo.github.io/bulk-domain-checker/">check 200 domain names at once</a>. Source: <a href="https://github.com/magfg2020-sudo/people-silhouettes">GitHub</a>.</footer>
+<footer class="in"><a href="people-cad-blocks.html">People CAD blocks</a>. <a href="blender.html">Our Blender add-ons</a>. Also free: <a href="https://magfg2020-sudo.github.io/bulk-domain-checker/">check 200 domain names at once</a>. Source: <a href="https://github.com/magfg2020-sudo/people-silhouettes">GitHub</a>.</footer>
 <script type="module">
 import { SHAPES } from './shapes.js'; import { toSvg, filter } from './svg.js';
 const $ = (id) => document.getElementById(id); const NS = 'http://www.w3.org/2000/svg';
@@ -94,6 +95,7 @@ async function png(s) {
   } catch { $('count').textContent = 'This browser could not make the PNG. Try a smaller height or take the SVG.'; } finally { URL.revokeObjectURL(url); }
 }
 const button = (text, label, run) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.setAttribute('aria-label', label); b.onclick = run; return b; };
+const dxf = (s, title) => { const a = document.createElement('a'); a.className = 'btn'; a.href = `dxf/${s.id}.dxf`; a.download = ''; a.textContent = 'DXF'; a.setAttribute('aria-label', `Save ${title} as DXF`); return a; };
 function draw() {
   const list = filter(SHAPES, $('who').value, $('q').value);
   $('count').textContent = list.length ? `${list.length} ${list.length === 1 ? 'silhouette' : 'silhouettes'}` : 'No pose with that name. Try walking, sitting or phone.';
@@ -103,7 +105,7 @@ function draw() {
     fig.className = 'fig'; n.className = 'name'; d.className = 'dl'; n.textContent = title;
     svg.setAttribute('viewBox', `0 0 ${s.w} ${s.h}`); svg.setAttribute('width', (s.w * 0.2).toFixed(1)); svg.setAttribute('height', (s.h * 0.2).toFixed(1)); svg.setAttribute('aria-hidden', 'true');
     p.setAttribute('d', s.d); p.setAttribute('fill-rule', 'evenodd'); svg.append(p); fig.append(svg);
-    d.append(button('SVG', `Save ${title} as SVG`, () => save(svgBlob(s, s.h), s.id + '.svg')), button('PNG', `Save ${title} as PNG`, () => png(s)));
+    d.append(button('SVG', `Save ${title} as SVG`, () => save(svgBlob(s, s.h), s.id + '.svg')), button('PNG', `Save ${title} as PNG`, () => png(s)), dxf(s, title));
     li.append(fig, n, d); return li;
   }));
 }
