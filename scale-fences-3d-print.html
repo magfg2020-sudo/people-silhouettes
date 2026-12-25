@@ -6,6 +6,7 @@
 <title>Scale fence and railing maker: STL to 3D print at any length</title>
 <meta name="description" content="Make fences and railings for model railways, dioramas and architecture models. Set scale, length, height and slope, save an STL. H0, N, 1:50 and more. Free.">
 <link rel="canonical" href="https://magfg2020-sudo.github.io/people-silhouettes/scale-fences-3d-print.html">
+<meta name="printables:app" content="https://www.printables.com/app/qRyp67P">
 <meta property="og:title" content="Scale fence and railing maker: STL to 3D print at any length">
 <meta property="og:image" content="https://magfg2020-sudo.github.io/people-silhouettes/img/scale-fences.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Scale fence and railing maker: STL to 3D print at any length", "description": "Make fences and railings for model railways, dioramas and architecture models. Set scale, length, height and slope, save an STL. H0, N, 1:50 and more. Free.", "image": "https://magfg2020-sudo.github.io/people-silhouettes/img/scale-fences.jpg", "datePublished": "2026-12-25"}</script>
@@ -33,7 +34,7 @@ li{margin:.4rem 0}.cols{columns:2 17rem}a{color:#a92817}.box{background:#fff;bor
 <label>Nozzle<select id="line"><option value="0.45">0.4 mm</option><option value="0.28">0.25 mm or resin</option></select></label>
 <label>Printer bed<select id="size"><option value="105">120 mm</option><option value="165" selected>180 mm</option><option value="200">220 mm</option><option value="235">256 mm</option></select></label>
 </form>
-<p class="acts"><button id="stl" class="red" type="button">Save STL</button></p>
+<p class="acts"><button id="stl" class="red" type="button">Save STL</button> <button id="easy" type="button">Open in EasyPrint</button> <button id="desk" type="button">Open in PrusaSlicer</button></p>
 <p id="info" role="status"></p>
 <div id="sheet"></div>
 <noscript><p>The maker needs JavaScript. The finished files below work without it.</p></noscript>
@@ -68,7 +69,7 @@ li{margin:.4rem 0}.cols{columns:2 17rem}a{color:#a92817}.box{background:#fff;bor
 table{border-collapse:collapse}td,th{padding:.3rem 1.4rem .3rem 0;text-align:left;border-bottom:1px solid #d3d8e0}
 </style>
 <script type="module">
-import { STYLES, fence } from './fence.js'; import { toStl, bedSvg } from './stl.js';
+import { STYLES, fence } from './fence.js'; import { toStl, bedSvg } from './stl.js'; import { slicerButtons } from './slicer.js';
 const $ = (id) => document.getElementById(id); let b;
 for (const [k, v] of Object.entries(STYLES)) $('style').append(new Option(v.name, k));
 const setHeight = () => { $('height').value = STYLES[$('style').value].height / 1000; }; setHeight();
@@ -80,11 +81,13 @@ function draw() {
     $('sheet').innerHTML = bedSvg(b).replace('<svg ', '<svg role="img" aria-label="Fence panels on the printer bed, seen from above" ');
     $('info').textContent = `${b.panels} ${b.panels === 1 ? 'panel' : 'panels'}, together ${b.mm.toFixed(0)} mm long and ${(v('height') * 1000 / b.scale).toFixed(1)} mm high${v('peg') ? ' plus pegs' : ''}.`;
   } catch (e) { b = null; $('sheet').replaceChildren(); $('info').textContent = e.message; }
-  $('stl').disabled = !b;
+  $('stl').disabled = $('easy').disabled = $('desk').disabled = !b;
 }
-$('stl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toStl(b)], { type: 'model/stl' })); a.download = `fence-${$('style').value}-1-${Math.round(b.scale)}.stl`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
+const name = () => `fence-${$('style').value}-1-${Math.round(b.scale)}.stl`;
+slicerButtons({ easy: $('easy'), desk: $('desk'), make: () => ({ bytes: toStl(b), name: name() }), say: (t) => { $('info').textContent = t; }, sourceName: 'Scale fence and railing maker' });
+$('stl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toStl(b)], { type: 'model/stl' })); a.download = name(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
 $('f').onsubmit = (e) => e.preventDefault(); $('f').oninput = (e) => { if (e.target.id === 'style') setHeight(); draw(); }; draw();
 </script>
-<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="scale-fences-3d-print.html">fences to 3D print</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. This page and the maker were made with the help of AI. Nothing you choose leaves your computer.</p>
+<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="scale-fences-3d-print.html">fences to 3D print</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. This page and the maker were made with the help of AI. Nothing leaves your computer unless you press one of the two slicer buttons: they send the finished file to Prusa, which keeps it for 30 minutes.</p>
 </main></body>
 </html>

@@ -16,9 +16,13 @@ TOOLCSS = '''<style>
 #info{color:#566070;min-height:1.6em;margin:.6rem 0}#sheet{background:#fff;border:1px solid #d3d8e0}#sheet svg,#sheet img{display:block;width:100%;height:auto;margin:0;border-radius:0}
 table{border-collapse:collapse}td,th{padding:.3rem 1.4rem .3rem 0;text-align:left;border-bottom:1px solid #d3d8e0}
 </style>'''
+# Proves to Printables that the page is ours. It is checked every day: do not remove.
+APPS = {'scale-people-3d-print.html': 'w71Am7g', 'scale-fences-3d-print.html': 'qRyp67P'}
+SLICERS = '<button id="easy" type="button">Open in EasyPrint</button> <button id="desk" type="button">Open in PrusaSlicer</button>'
 def page(file, title, desc, img, alt, body, day='2026-12-24'):
-    made = 'This page and its files were made with the help of AI. The DXF files were checked in AutoCAD 2027.' if 'cad' in file else 'This page and the maker were made with the help of AI. Nothing you choose leaves your computer.' if 'print' in file else 'This page and the node setup were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.'
+    made = 'This page and its files were made with the help of AI. The DXF files were checked in AutoCAD 2027.' if 'cad' in file else f'This page and the maker were made with the help of AI. {"Nothing leaves your computer unless you press one of the two slicer buttons: they send the finished file to Prusa, which keeps it for 30 minutes." if file in APPS else "Nothing you choose leaves your computer."}' if 'print' in file else 'This page and the node setup were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.'
     ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": title, "description": desc, "image": B + img, "datePublished": day})
+    app = f'<meta name="printables:app" content="https://www.printables.com/app/{APPS[file]}">\n' if file in APPS else ''
     open(file, 'w', encoding='utf8', newline='\n').write(f'''<!doctype html>
 <html lang="en">
 <head>
@@ -27,7 +31,7 @@ def page(file, title, desc, img, alt, body, day='2026-12-24'):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{B}{file}">
-<meta property="og:title" content="{title}">
+{app}<meta property="og:title" content="{title}">
 <meta property="og:image" content="{B}{img}">
 <script type="application/ld+json">{ld}</script>
 <style>
@@ -261,7 +265,7 @@ page('scale-people-3d-print.html', 'Flat scale people to 3D print: STL at any sc
 <label>Thickness<select id="thick"><option>1.2</option><option selected>1.6</option><option>2</option></select></label>
 <label>Printer bed<select id="size"><option value="105">120 mm</option><option value="165" selected>180 mm</option><option value="200">220 mm</option><option value="235">256 mm</option></select></label>
 </form>
-<p class="acts"><button id="stl" class="red" type="button">Save STL</button> <button id="more" type="button">Other people</button></p>
+<p class="acts"><button id="stl" class="red" type="button">Save STL</button> """ + SLICERS + """ <button id="more" type="button">Other people</button></p>
 <p id="info" role="status"></p>
 <div id="sheet"><img src="img/flat-people.png" width="1100" height="1100" alt="Printer bed seen from above: black flat people and red stands with a slot"></div>
 <noscript><p>The maker needs JavaScript. These finished files work without it.</p></noscript>
@@ -288,7 +292,7 @@ page('scale-people-3d-print.html', 'Flat scale people to 3D print: STL at any sc
 <p><a href="scale-people-to-print.html">Make a paper sheet or a laser file</a> of the same people. For the drawings there are <a href="people-cad-blocks.html">free CAD blocks</a> and the larger pack <a href="https://verumcog.gumroad.com/l/scale-people-pack">340 Scale People</a> ($7), as DXF, SVG and PNG.</p></div>
 """ + TOOLCSS + """
 <script type="module">
-import { PRINTOUTS } from './printouts.js'; import { GROUPS } from './sheet.js'; import { bed, toStl, bedSvg } from './stl.js';
+import { PRINTOUTS } from './printouts.js'; import { GROUPS } from './sheet.js'; import { bed, toStl, bedSvg } from './stl.js'; import { slicerButtons } from './slicer.js';
 const $ = (id) => document.getElementById(id); let start = 0, b;
 for (const [k, v] of Object.entries(GROUPS)) $('group').append(new Option(k === 'all' ? 'All poses' : v[0], k));
 const want = new URLSearchParams(location.search).get('scale');
@@ -300,9 +304,11 @@ function draw() {
     if (b.people) $('sheet').innerHTML = bedSvg(b).replace('<svg ', '<svg role="img" aria-label="Printer bed seen from above" '); else $('sheet').replaceChildren();
     $('info').textContent = b.people ? `${b.people} ${b.people === 1 ? 'person' : 'people'} with stands${b.people < count ? ', more do not fit on this bed' : ''}. A man of 1.80 m is ${+(1800 / scale).toFixed(1)} mm high.` : 'Nobody fits on this bed. Choose a larger bed or a smaller scale.';
   } catch (e) { b = null; $('sheet').replaceChildren(); $('info').textContent = e.message; }
-  $('stl').disabled = $('more').disabled = !(b && b.people);
+  $('stl').disabled = $('easy').disabled = $('desk').disabled = $('more').disabled = !(b && b.people);
 }
-$('stl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toStl(b)], { type: 'model/stl' })); a.download = `flat-people-1-${Math.round(b.scale)}.stl`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
+const name = () => `flat-people-1-${Math.round(b.scale)}.stl`;
+slicerButtons({ easy: $('easy'), desk: $('desk'), make: () => ({ bytes: toStl(b), name: name() }), say: (t) => { $('info').textContent = t; }, sourceName: 'Flat scale people maker' });
+$('stl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toStl(b)], { type: 'model/stl' })); a.download = name(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
 $('more').onclick = () => { start = b.next; draw(); };
 $('f').onsubmit = (e) => e.preventDefault(); $('f').oninput = (e) => { if (e.target.id === 'group') start = 0; draw(); }; draw();
 </script>
@@ -321,7 +327,7 @@ page('scale-fences-3d-print.html', 'Scale fence and railing maker: STL to 3D pri
 <label>Nozzle<select id="line"><option value="0.45">0.4 mm</option><option value="0.28">0.25 mm or resin</option></select></label>
 <label>Printer bed<select id="size"><option value="105">120 mm</option><option value="165" selected>180 mm</option><option value="200">220 mm</option><option value="235">256 mm</option></select></label>
 </form>
-<p class="acts"><button id="stl" class="red" type="button">Save STL</button></p>
+<p class="acts"><button id="stl" class="red" type="button">Save STL</button> """ + SLICERS + """</p>
 <p id="info" role="status"></p>
 <div id="sheet"></div>
 <noscript><p>The maker needs JavaScript. The finished files below work without it.</p></noscript>
@@ -350,7 +356,7 @@ page('scale-fences-3d-print.html', 'Scale fence and railing maker: STL to 3D pri
 <p><a href="scale-people-3d-print.html">Flat people at the same scale</a>, free as well. For drawings there is the larger pack <a href="https://verumcog.gumroad.com/l/scale-people-pack">340 Scale People</a> ($7), as DXF, SVG and PNG.</p></div>
 """ + TOOLCSS + """
 <script type="module">
-import { STYLES, fence } from './fence.js'; import { toStl, bedSvg } from './stl.js';
+import { STYLES, fence } from './fence.js'; import { toStl, bedSvg } from './stl.js'; import { slicerButtons } from './slicer.js';
 const $ = (id) => document.getElementById(id); let b;
 for (const [k, v] of Object.entries(STYLES)) $('style').append(new Option(v.name, k));
 const setHeight = () => { $('height').value = STYLES[$('style').value].height / 1000; }; setHeight();
@@ -362,9 +368,11 @@ function draw() {
     $('sheet').innerHTML = bedSvg(b).replace('<svg ', '<svg role="img" aria-label="Fence panels on the printer bed, seen from above" ');
     $('info').textContent = `${b.panels} ${b.panels === 1 ? 'panel' : 'panels'}, together ${b.mm.toFixed(0)} mm long and ${(v('height') * 1000 / b.scale).toFixed(1)} mm high${v('peg') ? ' plus pegs' : ''}.`;
   } catch (e) { b = null; $('sheet').replaceChildren(); $('info').textContent = e.message; }
-  $('stl').disabled = !b;
+  $('stl').disabled = $('easy').disabled = $('desk').disabled = !b;
 }
-$('stl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toStl(b)], { type: 'model/stl' })); a.download = `fence-${$('style').value}-1-${Math.round(b.scale)}.stl`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
+const name = () => `fence-${$('style').value}-1-${Math.round(b.scale)}.stl`;
+slicerButtons({ easy: $('easy'), desk: $('desk'), make: () => ({ bytes: toStl(b), name: name() }), say: (t) => { $('info').textContent = t; }, sourceName: 'Scale fence and railing maker' });
+$('stl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toStl(b)], { type: 'model/stl' })); a.download = name(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
 $('f').onsubmit = (e) => e.preventDefault(); $('f').oninput = (e) => { if (e.target.id === 'style') setHeight(); draw(); }; draw();
 </script>
 """, '2026-12-25')
