@@ -20,7 +20,7 @@ table{border-collapse:collapse}td,th{padding:.3rem 1.4rem .3rem 0;text-align:lef
 APPS = {'scale-people-3d-print.html': 'w71Am7g', 'scale-fences-3d-print.html': 'qRyp67P', 'scale-walls-3d-print.html': 'AR492Zx'}
 SLICERS = '<button id="easy" type="button">Open in EasyPrint</button> <button id="desk" type="button">Open in PrusaSlicer</button>'
 def page(file, title, desc, img, alt, body, day='2026-12-24'):
-    made = 'This page and its files were made with the help of AI. The DXF files were checked in AutoCAD 2027.' if 'cad' in file else f'This page and the maker were made with the help of AI. {"Nothing leaves your computer unless you press one of the two slicer buttons: they send the finished file to Prusa, which keeps it for 30 minutes." if file in APPS else "Nothing you choose leaves your computer."}' if 'print' in file else 'This page and the node setup were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.'
+    made = 'This page and its files were made with the help of AI. The DXF files were checked in AutoCAD 2027.' if 'cad' in file else f'This page and the maker were made with the help of AI. {"Nothing leaves your computer unless you press one of the two slicer buttons: they send the finished file to Prusa, which keeps it for 30 minutes." if file in APPS else "Nothing you choose leaves your computer."}' if 'print' in file else 'This page and the add-on were made with the help of AI, and the add-on was tested in Blender 4.2 and 5.2.' if file == 'pigeons.html' else 'This page and the node setup were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.'
     ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": title, "description": desc, "image": B + img, "datePublished": day})
     app = f'<meta name="printables:app" content="https://www.printables.com/app/{APPS[file]}">\n' if file in APPS else ''
     open(file, 'w', encoding='utf8', newline='\n').write(f'''<!doctype html>
@@ -451,3 +451,44 @@ $('stl').onclick = () => { const a = document.createElement('a'); try { a.href =
 $('f').onsubmit = (e) => e.preventDefault(); $('f').oninput = () => { clearTimeout(timer); timer = setTimeout(draw, 120); }; draw();
 </script>
 """, '2026-12-25')
+
+page('pigeons.html', 'Blender: pigeons on a roof, a sign or a wire', 'Free Blender add-on that puts pigeons on roof ridges, railings, signs and cables with one button. They look around and peck. Blender 4.2 or newer.', 'img/pl-hero.jpg', '', '''
+<p>Perch Lite is a free add-on. Select a roof, a railing, a sign or a cable, press one button, and pigeons sit on its top edges. They look around, peck and rest without keyframes.</p>
+<img src="img/pl-hero.jpg" width="1280" height="720" alt="Pigeons on a roof ridge, on a chimney and on a cable">
+<p><a href="files/perch_lite-1.0.0.zip" download>Download Perch Lite</a> (30 kB, Blender 4.2 or newer). Drag the zip into an open Blender window and confirm. Do not unpack it.</p>
+<h2>Put pigeons on something</h2>
+<ol>
+<li>Press N in the 3D view and open the tab <b>Pigeons</b>.</li>
+<li>Set how many birds you want.</li>
+<li>Select one or more objects and press <b>On Edges and Wires</b>. Meshes, text and curves work.</li>
+</ol>
+<img src="img/pl-sign.jpg" width="1280" height="720" loading="lazy" alt="Pigeons on the red letters of a hotel sign">
+<p>Pigeons sit on edges that are nearly level and from which no side goes up. Edges with something right above them stay empty.</p>
+<h2>One by one</h2>
+<p>Press <b>Place with Clicks</b>. Every click puts one pigeon under the mouse. Backspace removes the last one, Enter ends, Esc cancels.</p>
+<h2>A cable that hangs</h2>
+<ol>
+<li>Add a Bezier curve and put its two ends where the cable is fixed.</li>
+<li>Turn both handles down a little, by the same angle. The curve now sags in the middle.</li>
+<li>Give it thickness under Data, Geometry, Bevel, Depth, about 0.01 m.</li>
+<li>Select it and press <b>On Edges and Wires</b>.</li>
+</ol>
+<h2>Change it later</h2>
+<ul>
+<li>Select the pigeons. All settings stay in the tab.</li>
+<li><b>Gather</b>: spread out or in groups. <b>Distance</b>: the smallest gap between two birds.</li>
+<li><b>Movement</b> 0 keeps them still. <b>Pecking</b> and <b>Sitting down</b> set how many do that.</li>
+<li>After you move the building, press <b>Find Places Again</b>.</li>
+</ul>
+<h2>If it goes wrong</h2>
+<ul>
+<li><b>No level top edge found:</b> the edges slope too much, or something is right above them.</li>
+<li><b>Fewer birds than you asked for:</b> there is no more room. Make <b>Distance</b> smaller.</li>
+<li><b>Tiny or huge birds:</b> they are 33 cm long when 1 unit is 1 m. Change <b>Size</b> if your scene has another scale.</li>
+</ul>
+<h2>What it does not do</h2>
+<p>The pigeons are for the background and middle distance, not for close-ups. They do not take off, land or walk around. They add about 9 MB to the file, much less if you save with compression.</p>
+<p>The add-on is free software under the GNU GPL 3 or later and does not use the internet. What you make with it is yours, also for paid work.</p>
+<div class="box"><h2>Other birds</h2>
+<p><a href="birds.html">Perch</a> ($12) is the full version. It also has seagulls, crows and sparrows, birds on the ground, and flocks that fly along a curve.</p></div>
+''', '2026-12-25')
