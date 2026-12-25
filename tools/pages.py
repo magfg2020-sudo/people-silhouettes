@@ -10,6 +10,7 @@ img{width:100%;height:auto;border-radius:6px;margin:1rem 0}
 li{margin:.4rem 0}.cols{columns:2 17rem}a{color:#a92817}.box{background:#fff;border-radius:8px;padding:.2rem 1.2rem .6rem;margin:2rem 0}
 :focus-visible{outline:3px solid #c8321f;outline-offset:2px}'''
 def page(file, title, desc, img, alt, body, day='2026-12-24'):
+    made = 'This page and its files were made with the help of AI. The DXF files were checked in AutoCAD 2027.' if 'cad' in file else 'This page and the sheet maker were made with the help of AI. Nothing you choose leaves your computer.' if 'print' in file else 'This page and the node setup were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.'
     ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": title, "description": desc, "image": B + img, "datePublished": day})
     open(file, 'w', encoding='utf8', newline='\n').write(f'''<!doctype html>
 <html lang="en">
@@ -29,7 +30,7 @@ def page(file, title, desc, img, alt, body, day='2026-12-24'):
 <body><main>
 <h1>{title}</h1>
 {body.strip()}
-<p><a href="blender.html">All our Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. This page and the node setup were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.</p>
+<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. {made}</p>
 </main></body>
 </html>
 ''')
@@ -177,4 +178,72 @@ page('people-cad-blocks.html', 'Free people CAD blocks: 54 figures in DXF at tru
 <div class="box"><h2>Need more people?</h2>
 <img src="img/scale-pack.png" width="1920" height="1080" loading="lazy" alt="Section through a two-storey building with people of the pack on stairs, a gallery and a bench">
 <p><a href="https://verumcog.gumroad.com/l/scale-people-pack">340 Scale People</a> is our paid pack ($7): also a heavy man and a child, each pose from up to five sides, and 44 figures for plans. As DXF, SVG and PNG. The same simple style, without faces.</p></div>
+""", '2026-12-25')
+
+page('scale-people-to-print.html', 'Scale people to print or laser-cut: 1:20, 1:50, 1:100', 'Make a sheet of people for your architecture model. Choose the scale and paper, then save a PDF to print or an SVG for the laser cutter. Free, no account.', 'img/scale-sheet.png', '', """
+<p>People for architecture models. Choose a scale and get a full sheet at the right size: black figures to print and cut out, or outlines for a laser cutter. Each one has a tab under the feet to glue or push into the base. Free for any use, without an account.</p>
+<form id="f" class="tool">
+<label>Scale<select id="scale"><option value="10">1:10</option><option value="20">1:20</option><option value="25">1:25</option><option value="33.333">1:33</option><option value="50" selected>1:50</option><option value="75">1:75</option><option value="87">1:87 (H0)</option><option value="100">1:100</option><option value="200">1:200</option><option value="own">Other</option></select></label>
+<label id="ownbox" hidden>1 to<input id="own" type="number" min="5" max="500" step="any" value="30"></label>
+<label>Paper<select id="paper"></select></label>
+<label>People<select id="group"></select></label>
+<label>Tab<select id="tab"><option value="0">None</option><option value="3">3 mm</option><option value="5" selected>5 mm</option><option value="8">8 mm</option><option value="12">12 mm</option></select></label>
+<label>For<select id="style"><option value="fill">Printing (black)</option><option value="cut">Laser cutter (red lines)</option></select></label>
+</form>
+<p class="acts"><button id="pdf" class="red" type="button">Save PDF</button> <button id="svg" type="button">Save SVG</button> <button id="more" type="button">Other people</button></p>
+<p id="info" role="status"></p>
+<div id="sheet"><img src="img/scale-sheet.png" width="1782" height="1260" alt="A sheet of standing, walking and sitting people at 1:50, each with a tab under the feet"></div>
+<noscript><p>The sheet maker needs JavaScript. The finished sheets below work without it.</p></noscript>
+<h2>Finished A4 sheets</h2>
+<ul>
+<li><a href="files/scale-people-1-20-a4.pdf">1:20</a>, 9 people, 90 mm high</li>
+<li><a href="files/scale-people-1-25-a4.pdf">1:25</a>, 18 people, 72 mm high</li>
+<li><a href="files/scale-people-1-50-a4.pdf">1:50</a>, 57 people, 36 mm high</li>
+<li><a href="files/scale-people-1-100-a4.pdf">1:100</a>, 175 people, 18 mm high</li>
+</ul>
+<h2>Print at the right size</h2>
+<ul>
+<li>In the print window choose <b>100 %</b> or <b>Actual size</b>, never <i>Fit to page</i>.</li>
+<li>Measure the line at the bottom of the sheet. It must be 50 mm long.</li>
+<li>Use card of about 200 to 300 g. The back of the figures stays white. If both sides are seen, colour the back with a black pen.</li>
+</ul>
+<h2>Laser cutting</h2>
+<ul>
+<li>Take the SVG. Its size is real, in millimetres. Every figure is one closed line, tab included, so nothing falls apart.</li>
+<li>Lines are red and 0.1 mm wide. Change colour and width if your cutter wants something else.</li>
+<li>Wrists get thin: about 1 mm at 1:50 and half of that at 1:100. Cut one test figure first. For 1:100 and smaller, card works better than wood.</li>
+</ul>
+<h2>How high is a person at my scale?</h2>
+<table><tr><th>Scale</th><th>Man, 1.80 m</th><th>Woman, 1.68 m</th></tr>
+<tr><td>1:10</td><td>180 mm</td><td>168 mm</td></tr><tr><td>1:20</td><td>90 mm</td><td>84 mm</td></tr><tr><td>1:25</td><td>72 mm</td><td>67 mm</td></tr><tr><td>1:33</td><td>54 mm</td><td>50 mm</td></tr><tr><td>1:50</td><td>36 mm</td><td>34 mm</td></tr><tr><td>1:75</td><td>24 mm</td><td>22 mm</td></tr><tr><td>1:87</td><td>21 mm</td><td>19 mm</td></tr><tr><td>1:100</td><td>18 mm</td><td>17 mm</td></tr><tr><td>1:200</td><td>9 mm</td><td>8 mm</td></tr></table>
+<div class="box"><h2>For the drawings too</h2>
+<p>The same people are free as <a href="people-cad-blocks.html">CAD blocks in DXF</a>, and as <a href="./">SVG and PNG in any colour</a>. The paid pack <a href="https://verumcog.gumroad.com/l/scale-people-pack">340 Scale People</a> ($7) adds a heavy man and a child, more views of each pose, and people seen from above for floor plans. It has no tabs.</p></div>
+<style>
+.tool{display:flex;flex-wrap:wrap;gap:.7rem 1rem;margin:1.4rem 0 .9rem}.tool label{display:grid;gap:.2rem;font-size:.85rem;color:#566070}.tool label[hidden]{display:none}
+.tool select,.tool input,.acts button{font:inherit;font-size:1rem;color:#14181f;background:#fff;border:1px solid #d3d8e0;border-radius:6px;height:2.5rem;padding:0 .7rem}.tool input{width:6rem}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin:0}.acts button{font-weight:600;cursor:pointer}.acts .red{background:#c8321f;border-color:#c8321f;color:#fff}
+#info{color:#566070;min-height:1.6em;margin:.6rem 0}#sheet{background:#fff;border:1px solid #d3d8e0}#sheet svg,#sheet img{display:block;width:100%;height:auto;margin:0;border-radius:0}
+table{border-collapse:collapse}td,th{padding:.3rem 1.4rem .3rem 0;text-align:left;border-bottom:1px solid #d3d8e0}
+</style>
+<script type="module">
+import { CUTOUTS } from './cutouts.js'; import { layout, toSvg, toPdf, PAPERS, GROUPS } from './sheet.js';
+const $ = (id) => document.getElementById(id); let start = 0, sheet;
+for (const [id, list] of [['paper', PAPERS], ['group', GROUPS]]) for (const [k, v] of Object.entries(list)) $(id).append(new Option(v[0], k));
+const want = new URLSearchParams(location.search).get('scale');
+if (want) { const o = [...$('scale').options].find((x) => x.text.split(' ')[0] === '1:' + want); if (o) $('scale').value = o.value; else if (+want >= 5 && +want <= 500) { $('scale').value = 'own'; $('own').value = +want; } }
+if (/^(en-US|en-CA)$/.test(navigator.language)) $('paper').value = 'letter';
+function draw() {
+  $('ownbox').hidden = $('scale').value !== 'own'; const scale = +($('scale').value === 'own' ? $('own').value : $('scale').value);
+  try {
+    sheet = layout(CUTOUTS, { scale, paper: $('paper').value, group: $('group').value, tab: +$('tab').value, start }); const n = sheet.items.length;
+    $('sheet').innerHTML = n ? toSvg(sheet, $('style').value).replace(/(<svg[^>]*?) width="[^"]*" height="[^"]*"/, '$1 role="img" aria-label="Preview of the sheet"') : '';
+    $('info').textContent = n ? `${n} ${n === 1 ? 'person' : 'people'} on this sheet. A man of 1.80 m is ${+(1800 / scale).toFixed(1)} mm high.` : 'Nobody fits on this paper. Choose larger paper or a smaller scale.';
+  } catch (e) { sheet = null; $('sheet').replaceChildren(); $('info').textContent = e.message; }
+  $('pdf').disabled = $('svg').disabled = $('more').disabled = !(sheet && sheet.items.length);
+}
+const save = (data, type, ext) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = `scale-people-1-${Math.round(sheet.scale)}-${$('paper').value}.${ext}`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
+$('pdf').onclick = () => save(toPdf(sheet, $('style').value), 'application/pdf', 'pdf'); $('svg').onclick = () => save(toSvg(sheet, $('style').value), 'image/svg+xml', 'svg');
+$('more').onclick = () => { start = sheet.next || start + 1; draw(); };
+$('f').onsubmit = (e) => e.preventDefault(); $('f').oninput = (e) => { if (e.target.id === 'group') start = 0; draw(); }; draw();
+</script>
 """, '2026-12-25')
