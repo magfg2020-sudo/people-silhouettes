@@ -29,10 +29,20 @@ const turn = (r) => { const o = []; for (let i = r.length - 2; i >= 0; i -= 2) o
 function solid(it, H) {
   const rings = it.f.rings.map((r, i) => { const q = r.map((v, k) => (k % 2 ? H - (it.y + v) : it.x + v)); return (signed(q) > 0) === (i === 0) ? q : turn(q); });
   const flat = rings.flat(), holes = []; rings.slice(0, -1).reduce((n, r) => (holes.push(n + r.length / 2), n + r.length / 2), 0);
-  // The cutter skips points that lie exactly in line, which would leave cracks. So it gets points moved by under a thousandth of a millimetre.
-  const near = flat.map((v, i) => v + ((i * 0.6180339887) % 1 - 0.5) * 0.001), t = earcut(near, holes), P = (i, z) => [flat[2 * i], flat[2 * i + 1], z], out = [], h = it.f.z;
+  // The cutter skips points that lie exactly in line, which would leave cracks. So it gets points moved by about a thousandth
+  // of a millimetre, and the result counts only if every edge has its partner. Otherwise it tries again with other moves.
+  const ends = []; { let at = 0; for (const r of rings) { const n = r.length / 2; for (let i = 0; i < n; i++) ends[at + i] = at + (i + 1) % n; at += n; } }
+  const closed = (t) => { const e = new Set(); for (let i = 0; i < t.length; i += 3) for (let k = 0; k < 3; k++) { const q = t[i + k] + '>' + t[i + (k + 1) % 3]; if (e.has(q)) return false; e.add(q); } let open = 0; for (const q of e) { const [a, c] = q.split('>'); if (!e.has(c + '>' + a)) { if (ends[a] !== +c) return false; open++; } } return open === ends.length; };
+  let near, t;
+  for (let go = 0; ; go++) {
+    if (go === 60) throw new Error('This file could not be closed. Please change a setting a little.');
+    near = flat.map((v, i) => v + ((Math.sin((i + 1) * 12.9898 + go * 78.233) * 43758.5453) % 1) * 0.0005 * (1 + go % 4)); t = earcut(near, holes);
+    for (let i = 0; i < t.length; i += 3) if (signed([t[i], t[i + 1], t[i + 2]].flatMap((k) => [near[2 * k], near[2 * k + 1]])) < 0) [t[i + 1], t[i + 2]] = [t[i + 2], t[i + 1]];
+    if (closed(t)) break;
+  }
+  const P = (i, z) => [flat[2 * i], flat[2 * i + 1], z], out = [], h = it.f.z;
   for (let i = 0; i < t.length; i += 3) {
-    let [a, b, c] = [t[i], t[i + 1], t[i + 2]]; if (signed([a, b, c].flatMap((k) => [near[2 * k], near[2 * k + 1]])) < 0) [b, c] = [c, b];
+const [a, b, c] = [t[i], t[i + 1], t[i + 2]];
     out.push([P(a, h), P(b, h), P(c, h)], [P(a, 0), P(c, 0), P(b, 0)]);
   }
   let at = 0; for (const r of rings) { const n = r.length / 2; for (let i = 0; i < n; i++) { const a = at + i, b = at + (i + 1) % n; out.push([P(a, 0), P(b, 0), P(b, h)], [P(a, 0), P(b, h), P(a, h)]); } at += n; }
@@ -41,7 +51,7 @@ function solid(it, H) {
 /** Binary STL of the whole bed. */
 export function toStl(b) {
   const tri = b.items.flatMap((it) => solid(it, b.H)), buf = new ArrayBuffer(84 + 50 * tri.length), v = new DataView(buf);
-  [...`Flat scale people 1:${b.scale}, millimetres`].forEach((c, i) => v.setUint8(i, c.charCodeAt(0))); v.setUint32(80, tri.length, true);
+  [...`${b.name || `Flat scale people 1:${b.scale}`}, millimetres`].forEach((c, i) => v.setUint8(i, c.charCodeAt(0))); v.setUint32(80, tri.length, true);
   tri.forEach(([a, c, d], i) => {
     const u = [0, 1, 2].map((k) => c[k] - a[k]), w = [0, 1, 2].map((k) => d[k] - a[k]), n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n) || 1;
     [...n.map((q) => q / l), ...a, ...c, ...d].forEach((q, k) => v.setFloat32(84 + 50 * i + 4 * k, q, true));

@@ -17,7 +17,7 @@ TOOLCSS = '''<style>
 table{border-collapse:collapse}td,th{padding:.3rem 1.4rem .3rem 0;text-align:left;border-bottom:1px solid #d3d8e0}
 </style>'''
 def page(file, title, desc, img, alt, body, day='2026-12-24'):
-    made = 'This page and its files were made with the help of AI. The DXF files were checked in AutoCAD 2027.' if 'cad' in file else 'This page and the sheet maker were made with the help of AI. Nothing you choose leaves your computer.' if 'print' in file else 'This page and the node setup were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.'
+    made = 'This page and its files were made with the help of AI. The DXF files were checked in AutoCAD 2027.' if 'cad' in file else 'This page and the maker were made with the help of AI. Nothing you choose leaves your computer.' if 'print' in file else 'This page and the node setup were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.'
     ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": title, "description": desc, "image": B + img, "datePublished": day})
     open(file, 'w', encoding='utf8', newline='\n').write(f'''<!doctype html>
 <html lang="en">
@@ -37,7 +37,7 @@ def page(file, title, desc, img, alt, body, day='2026-12-24'):
 <body><main>
 <h1>{title}</h1>
 {body.strip()}
-<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. {made}</p>
+<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="scale-fences-3d-print.html">fences to 3D print</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. {made}</p>
 </main></body>
 </html>
 ''')
@@ -305,5 +305,66 @@ function draw() {
 $('stl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toStl(b)], { type: 'model/stl' })); a.download = `flat-people-1-${Math.round(b.scale)}.stl`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
 $('more').onclick = () => { start = b.next; draw(); };
 $('f').onsubmit = (e) => e.preventDefault(); $('f').oninput = (e) => { if (e.target.id === 'group') start = 0; draw(); }; draw();
+</script>
+""", '2026-12-25')
+
+page('scale-fences-3d-print.html', 'Scale fence and railing maker: STL to 3D print at any length', 'Make fences and railings for model railways, dioramas and architecture models. Set scale, length, height and slope, save an STL. H0, N, 1:50 and more. Free.', 'img/scale-fences.jpg', '', """
+<p>Fences and railings for model railways, dioramas and architecture models, as long as you need them. Give the real length in metres and the slope of the ground or stairs. Long fences are split into panels that fit your printer. Everything prints lying flat, without supports. Free for any use.</p>
+<form id="f" class="tool">
+<label>Kind<select id="style"></select></label>
+<label>Scale<select id="scale"><option value="160">1:160 (N)</option><option value="120">1:120 (TT)</option><option value="100">1:100</option><option value="87" selected>1:87 (H0)</option><option value="76">1:76 (00)</option><option value="72">1:72</option><option value="50">1:50</option><option value="43.5">1:43.5 (0)</option><option value="35">1:35</option><option value="25">1:25</option><option value="12">1:12</option></select></label>
+<label>Real length, m<input id="length" type="number" min="0.5" max="500" step="any" value="20"></label>
+<label>Real height, m<input id="height" type="number" min="0.4" max="4" step="any"></label>
+<label>Slope, degrees<input id="slope" type="number" min="0" max="45" step="any" value="0"></label>
+<label>Pegs under posts<select id="peg"><option value="0">none</option><option value="3" selected>3 mm</option><option value="6">6 mm</option></select></label>
+<label>Thickness<select id="thick"><option>0.8</option><option selected>1.2</option><option>1.6</option><option>2</option></select></label>
+<label>Nozzle<select id="line"><option value="0.45">0.4 mm</option><option value="0.28">0.25 mm or resin</option></select></label>
+<label>Printer bed<select id="size"><option value="105">120 mm</option><option value="165" selected>180 mm</option><option value="200">220 mm</option><option value="235">256 mm</option></select></label>
+</form>
+<p class="acts"><button id="stl" class="red" type="button">Save STL</button></p>
+<p id="info" role="status"></p>
+<div id="sheet"></div>
+<noscript><p>The maker needs JavaScript. The finished files below work without it.</p></noscript>
+<h2>Finished files, 20 m of fence each</h2>
+<ul>
+<li>H0, 1:87: <a href="files/fence-garden-1-87.stl" download>garden fence</a>, <a href="files/fence-railing-1-87.stl" download>railing</a>, <a href="files/fence-iron-1-87.stl" download>iron fence</a>, <a href="files/fence-post-and-rail-1-87.stl" download>post and rail</a></li>
+<li>1:50: <a href="files/fence-garden-1-50.stl" download>garden fence</a>, <a href="files/fence-railing-1-50.stl" download>railing</a>, <a href="files/fence-iron-1-50.stl" download>iron fence</a>, <a href="files/fence-post-and-rail-1-50.stl" download>post and rail</a></li>
+</ul>
+<h2>Stairs and slopes</h2>
+<p><img src="img/scale-fences.jpg" width="1200" height="675" loading="lazy" style="max-width:100%;height:auto" alt="Four kinds of model fence set up: post and rail, garden fence, iron fence, and a red railing up a stair"></p>
+<p class="small">Computer picture of files from this maker at 1:50.</p>
+<p>Set the slope and the panel leans with the ground, while posts and bars stay upright, as on real stairs. Ordinary stairs are at 30 to 38 degrees. The length is measured level, not along the slope. For the other side, turn the panel around.</p>
+<h2>Print them</h2>
+<ul>
+<li><b>Supports:</b> off. 0.2 mm layers or thinner.</li>
+<li><b>Thin bars:</b> turn on the slicer's thin wall setting (Arachne). A brim helps small panels to stick. Let the bed cool before you take them off.</li>
+<li><b>Joints:</b> each panel has a post at both ends. Glue post to post. The length you set includes this.</li>
+<li><b>Pegs:</b> drill small holes for them, or choose none and glue the posts on.</li>
+</ul>
+<h2>What to know</h2>
+<ul>
+<li>A printer cannot make bars as thin as real ones at small scales. No part is thinner than 0.45 mm (0.28 mm for a fine nozzle), so small fences have thicker and fewer bars than real ones.</li>
+<li>The files are checked by computer: every part is closed. We have not printed them ourselves yet. <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us how it went.</a></li>
+</ul>
+<div class="box"><h2>Also for your model</h2>
+<p><a href="scale-people-3d-print.html">Flat people at the same scale</a>, free as well. For drawings there is the larger pack <a href="https://verumcog.gumroad.com/l/scale-people-pack">340 Scale People</a> ($7), as DXF, SVG and PNG.</p></div>
+""" + TOOLCSS + """
+<script type="module">
+import { STYLES, fence } from './fence.js'; import { toStl, bedSvg } from './stl.js';
+const $ = (id) => document.getElementById(id); let b;
+for (const [k, v] of Object.entries(STYLES)) $('style').append(new Option(v.name, k));
+const setHeight = () => { $('height').value = STYLES[$('style').value].height / 1000; }; setHeight();
+const want = new URLSearchParams(location.search); if (STYLES[want.get('style')]) { $('style').value = want.get('style'); setHeight(); } for (const id of ['length', 'slope']) if (+want.get(id)) $(id).value = +want.get(id); if ([...$('scale').options].some((o) => o.value === want.get('scale'))) $('scale').value = want.get('scale');
+function draw() {
+  const v = (id) => +$(id).value;
+  try {
+    b = fence({ style: $('style').value, scale: v('scale'), length: v('length'), height: v('height') * 1000 || -1, slope: v('slope'), thick: v('thick'), peg: v('peg'), line: v('line'), size: v('size') });
+    $('sheet').innerHTML = bedSvg(b).replace('<svg ', '<svg role="img" aria-label="Fence panels on the printer bed, seen from above" ');
+    $('info').textContent = `${b.panels} ${b.panels === 1 ? 'panel' : 'panels'}, together ${b.mm.toFixed(0)} mm long and ${(v('height') * 1000 / b.scale).toFixed(1)} mm high${v('peg') ? ' plus pegs' : ''}.`;
+  } catch (e) { b = null; $('sheet').replaceChildren(); $('info').textContent = e.message; }
+  $('stl').disabled = !b;
+}
+$('stl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toStl(b)], { type: 'model/stl' })); a.download = `fence-${$('style').value}-1-${Math.round(b.scale)}.stl`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
+$('f').onsubmit = (e) => e.preventDefault(); $('f').oninput = (e) => { if (e.target.id === 'style') setHeight(); draw(); }; draw();
 </script>
 """, '2026-12-25')

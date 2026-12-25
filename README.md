@@ -8,6 +8,7 @@
 - [Download all as DXF](people-silhouettes-dxf.zip), with six plan views: [people CAD blocks](https://magfg2020-sudo.github.io/people-silhouettes/people-cad-blocks.html)
 - [Make a sheet of people for a model](https://magfg2020-sudo.github.io/people-silhouettes/scale-people-to-print.html) at any scale, as PDF or SVG
 - [Flat people for a 3D printer](https://magfg2020-sudo.github.io/people-silhouettes/scale-people-3d-print.html), STL at any scale, no supports
+- [Fences and railings for a 3D printer](https://magfg2020-sudo.github.io/people-silhouettes/scale-fences-3d-print.html), any length and slope
 - Licence: CC0. Use them for anything, also commercially, without credit.
 - All SVG files share one scale, so people fit together in one drawing.
 
