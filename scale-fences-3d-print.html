@@ -60,7 +60,7 @@ li{margin:.4rem 0}.cols{columns:2 17rem}a{color:#a92817}.box{background:#fff;bor
 <li>The files are checked by computer: every part is closed. In Prusa's EasyPrint, 20 m of iron fence at 1:87 comes to 9 minutes and 2 g on a CORE One, with every bar there. We have not printed them ourselves yet. <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us how it went.</a></li>
 </ul>
 <div class="box"><h2>Also for your model</h2>
-<p><a href="scale-people-3d-print.html">Flat people at the same scale</a>, free as well. For drawings there is the larger pack <a href="https://verumcog.gumroad.com/l/scale-people-pack">340 Scale People</a> ($7), as DXF, SVG and PNG.</p></div>
+<p><a href="scale-walls-3d-print.html">House walls and roofs</a> and <a href="scale-people-3d-print.html">flat people</a> at the same scale, free as well. For drawings there is the larger pack <a href="https://verumcog.gumroad.com/l/scale-people-pack">340 Scale People</a> ($7), as DXF, SVG and PNG.</p></div>
 <style>
 .tool{display:flex;flex-wrap:wrap;gap:.7rem 1rem;margin:1.4rem 0 .9rem}.tool label{display:grid;gap:.2rem;font-size:.85rem;color:#566070}.tool label[hidden]{display:none}
 .tool select,.tool input,.acts button{font:inherit;font-size:1rem;color:#14181f;background:#fff;border:1px solid #d3d8e0;border-radius:6px;height:2.5rem;padding:0 .7rem}.tool input{width:6rem}
@@ -88,6 +88,6 @@ slicerButtons({ easy: $('easy'), desk: $('desk'), make: () => ({ bytes: toStl(b)
 $('stl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toStl(b)], { type: 'model/stl' })); a.download = name(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
 $('f').onsubmit = (e) => e.preventDefault(); $('f').oninput = (e) => { if (e.target.id === 'style') setHeight(); draw(); }; draw();
 </script>
-<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="scale-fences-3d-print.html">fences to 3D print</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. This page and the maker were made with the help of AI. Nothing leaves your computer unless you press one of the two slicer buttons: they send the finished file to Prusa, which keeps it for 30 minutes.</p>
+<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="scale-fences-3d-print.html">fences to 3D print</a>, <a href="scale-walls-3d-print.html">walls and roofs to 3D print</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. This page and the maker were made with the help of AI. Nothing leaves your computer unless you press one of the two slicer buttons: they send the finished file to Prusa, which keeps it for 30 minutes.</p>
 </main></body>
 </html>

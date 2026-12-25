@@ -9,6 +9,7 @@
 - [Make a sheet of people for a model](https://magfg2020-sudo.github.io/people-silhouettes/scale-people-to-print.html) at any scale, as PDF or SVG
 - [Flat people for a 3D printer](https://magfg2020-sudo.github.io/people-silhouettes/scale-people-3d-print.html), STL at any scale, no supports
 - [Fences and railings for a 3D printer](https://magfg2020-sudo.github.io/people-silhouettes/scale-fences-3d-print.html), any length and slope
+- [Walls and roofs for a 3D printer](https://magfg2020-sudo.github.io/people-silhouettes/scale-walls-3d-print.html), brick, stone, wood and tiles, with windows, doors and gables
 - Licence: CC0. Use them for anything, also commercially, without credit.
 - All SVG files share one scale, so people fit together in one drawing.
 

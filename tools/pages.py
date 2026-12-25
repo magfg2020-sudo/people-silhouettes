@@ -17,7 +17,7 @@ TOOLCSS = '''<style>
 table{border-collapse:collapse}td,th{padding:.3rem 1.4rem .3rem 0;text-align:left;border-bottom:1px solid #d3d8e0}
 </style>'''
 # Proves to Printables that the page is ours. It is checked every day: do not remove.
-APPS = {'scale-people-3d-print.html': 'w71Am7g', 'scale-fences-3d-print.html': 'qRyp67P'}
+APPS = {'scale-people-3d-print.html': 'w71Am7g', 'scale-fences-3d-print.html': 'qRyp67P', 'scale-walls-3d-print.html': 'AR492Zx'}
 SLICERS = '<button id="easy" type="button">Open in EasyPrint</button> <button id="desk" type="button">Open in PrusaSlicer</button>'
 def page(file, title, desc, img, alt, body, day='2026-12-24'):
     made = 'This page and its files were made with the help of AI. The DXF files were checked in AutoCAD 2027.' if 'cad' in file else f'This page and the maker were made with the help of AI. {"Nothing leaves your computer unless you press one of the two slicer buttons: they send the finished file to Prusa, which keeps it for 30 minutes." if file in APPS else "Nothing you choose leaves your computer."}' if 'print' in file else 'This page and the node setup were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.'
@@ -41,7 +41,7 @@ def page(file, title, desc, img, alt, body, day='2026-12-24'):
 <body><main>
 <h1>{title}</h1>
 {body.strip()}
-<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="scale-fences-3d-print.html">fences to 3D print</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. {made}</p>
+<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="scale-fences-3d-print.html">fences to 3D print</a>, <a href="scale-walls-3d-print.html">walls and roofs to 3D print</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. {made}</p>
 </main></body>
 </html>
 ''')
@@ -353,7 +353,7 @@ page('scale-fences-3d-print.html', 'Scale fence and railing maker: STL to 3D pri
 <li>The files are checked by computer: every part is closed. In Prusa's EasyPrint, 20 m of iron fence at 1:87 comes to 9 minutes and 2 g on a CORE One, with every bar there. We have not printed them ourselves yet. <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us how it went.</a></li>
 </ul>
 <div class="box"><h2>Also for your model</h2>
-<p><a href="scale-people-3d-print.html">Flat people at the same scale</a>, free as well. For drawings there is the larger pack <a href="https://verumcog.gumroad.com/l/scale-people-pack">340 Scale People</a> ($7), as DXF, SVG and PNG.</p></div>
+<p><a href="scale-walls-3d-print.html">House walls and roofs</a> and <a href="scale-people-3d-print.html">flat people</a> at the same scale, free as well. For drawings there is the larger pack <a href="https://verumcog.gumroad.com/l/scale-people-pack">340 Scale People</a> ($7), as DXF, SVG and PNG.</p></div>
 """ + TOOLCSS + """
 <script type="module">
 import { STYLES, fence } from './fence.js'; import { toStl, bedSvg } from './stl.js'; import { slicerButtons } from './slicer.js';
@@ -374,5 +374,79 @@ const name = () => `fence-${$('style').value}-1-${Math.round(b.scale)}.stl`;
 slicerButtons({ easy: $('easy'), desk: $('desk'), make: () => ({ bytes: toStl(b), name: name() }), say: (t) => { $('info').textContent = t; }, sourceName: 'Scale fence and railing maker' });
 $('stl').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([toStl(b)], { type: 'model/stl' })); a.download = name(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
 $('f').onsubmit = (e) => e.preventDefault(); $('f').oninput = (e) => { if (e.target.id === 'style') setHeight(); draw(); }; draw();
+</script>
+""", '2026-12-25')
+
+page('scale-walls-3d-print.html', 'Scale wall and roof maker: brick, stone and tiles to 3D print', 'Make house walls with windows, doors and gables, and roof sheets, for model railways, dioramas and architecture models. Real sizes in, STL out. Free.', 'img/scale-walls.jpg', '', """
+<p>Walls and roofs for model railways, dioramas and architecture models. Give the real size of the house, the windows and the doors, and choose brick, stone, wood or roof tiles. Everything prints lying flat with the pattern on top, without supports. Free for any use.</p>
+<form id="f" class="tool">
+<label>Pattern<select id="pattern"></select></label>
+<label data-for="brick">Brick size<select id="brick"></select></label>
+<label>Scale<select id="scale"><option value="160">1:160 (N)</option><option value="120">1:120 (TT)</option><option value="100">1:100</option><option value="87" selected>1:87 (H0)</option><option value="76">1:76 (00)</option><option value="72">1:72</option><option value="50">1:50</option><option value="43.5">1:43.5 (0)</option><option value="35">1:35</option><option value="25">1:25</option><option value="12">1:12</option></select></label>
+<label>Real length, m<input id="length" type="number" min="0.3" max="100" step="any" value="8"></label>
+<label><span id="hname">Real height, m</span><input id="height" type="number" min="0.3" max="60" step="any" value="5.6"></label>
+<label data-for="wall">Gable, degrees<input id="gable" type="number" min="0" max="65" step="any" value="40"></label>
+<label data-for="wall">Storeys<input id="storeys" type="number" min="1" max="12" value="2"></label>
+<label data-for="wall">Windows a storey<input id="windows" type="number" min="0" max="20" value="2"></label>
+<label data-for="win">Window width, m<input id="winW" type="number" min="0.2" max="10" step="any" value="1"></label>
+<label data-for="win">Window height, m<input id="winH" type="number" min="0.2" max="10" step="any" value="1.3"></label>
+<label data-for="win">Sill height, m<input id="sill" type="number" min="0.1" max="5" step="any" value="0.9"></label>
+<label data-for="wall">Doors<input id="doors" type="number" min="0" max="10" value="1"></label>
+<label data-for="door">Door width, m<input id="doorW" type="number" min="0.3" max="10" step="any" value="1"></label>
+<label data-for="door">Door height, m<input id="doorH" type="number" min="0.5" max="10" step="any" value="2.1"></label>
+<label>Thickness<select id="base"><option>0.8</option><option selected>1.2</option><option>1.6</option><option>2</option><option>3</option></select></label>
+<label>Relief<select id="relief"><option value="0.2">0.2 mm</option><option value="0.4" selected>0.4 mm</option><option value="0.6">0.6 mm</option><option value="0.8">0.8 mm</option></select></label>
+<label>Nozzle<select id="line"><option value="0.45">0.4 mm</option><option value="0.28">0.25 mm or resin</option></select></label>
+<label>Printer bed<select id="size"><option value="105">120 mm</option><option value="165" selected>180 mm</option><option value="200">220 mm</option><option value="235">256 mm</option></select></label>
+<label>Copies<input id="copies" type="number" min="1" max="20" value="1"></label>
+</form>
+<p class="acts"><button id="stl" class="red" type="button">Save STL</button> """ + SLICERS + """</p>
+<p id="info" role="status"></p>
+<div id="sheet"><canvas id="c" width="1300" height="1300" role="img" aria-label="The wall on the printer bed, seen from above" style="display:block;width:100%"></canvas></div>
+<noscript><p>The maker needs JavaScript. The finished files below work without it.</p></noscript>
+<h2>A whole house</h2>
+<p><img src="img/scale-walls.jpg" width="1200" height="675" loading="lazy" style="max-width:100%;height:auto" alt="Small brick house put together from printed parts: two gable walls, two long walls and a tiled roof"></p>
+<p class="small">Computer picture of files from this maker at 1:87: a house of 6 x 8 m.</p>
+<ul>
+<li><b>Gable end:</b> <a href="files/house-1-87-gable.stl" download>H0</a>, <a href="files/house-1-50-gable.stl" download>1:50</a>. Print two.</li>
+<li><b>Long wall:</b> <a href="files/house-1-87-long.stl" download>H0</a>, <a href="files/house-1-50-long.stl" download>1:50</a>. Print two.</li>
+<li><b>Roof:</b> <a href="files/house-1-87-roof.stl" download>H0</a>, <a href="files/house-1-50-roof.stl" download>1:50</a>. Print two.</li>
+</ul>
+<p>Put the long walls between the gable ends. Make the long walls shorter by twice the full thickness (plate and relief) of a gable wall, or the house gets longer by that much. In the files above this is done.</p>
+<p>For a roof choose one of the roof patterns. Its height is the length along the slope: half the width of the house divided by the cosine of the roof angle, plus the overhang. For 6 m and 40 degrees that is 3.92 m plus overhang.</p>
+<h2>Print it</h2>
+<ul>
+<li><b>Supports:</b> off. 0.2 mm layers, or 0.1 mm for finer roof tiles.</li>
+<li><b>Thin joints:</b> turn on the slicer's thin wall setting (Arachne).</li>
+<li><b>Joints in another colour:</b> change the filament at the layer where the plate ends, after the thickness you chose.</li>
+</ul>
+<h2>What to know</h2>
+<ul>
+<li>Bricks have their real size as long as the nozzle can make them. In N scale with a 0.4 mm nozzle it cannot, so they get larger, and the line above the picture says by how much.</li>
+<li>Joints are a little wider than real ones at small scales, or they would close up.</li>
+<li>The bed limits one part: about 14 m at 1:87 and 8 m at 1:50 on a 180 mm bed. Longer walls have to be made in parts.</li>
+<li>The corners have no brick pattern on the cut edge. Sand or paint them.</li>
+<li>The files are checked by computer: every part is closed. We have not printed them ourselves yet. <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us how it went.</a></li>
+</ul>
+<div class="box"><h2>Also for your model</h2>
+<p><a href="scale-fences-3d-print.html">Fences and railings</a> and <a href="scale-people-3d-print.html">flat people</a> at the same scale, free as well. For drawings there is the larger pack <a href="https://verumcog.gumroad.com/l/scale-people-pack">340 Scale People</a> ($7), as DXF, SVG and PNG.</p></div>
+""" + TOOLCSS + """
+<script type="module">
+import { PATTERNS, BRICKS, wall, wallBed, paint } from './walls.js'; import { toStl } from './stl.js'; import { slicerButtons } from './slicer.js';
+const $ = (id) => document.getElementById(id), nums = ['scale', 'length', 'height', 'gable', 'storeys', 'windows', 'winW', 'winH', 'sill', 'doors', 'doorW', 'doorH', 'base', 'relief', 'line', 'size', 'copies']; let w, timer;
+for (const [k, v] of Object.entries(PATTERNS)) $('pattern').append(new Option(v.name, k)); for (const [k, v] of Object.entries(BRICKS)) $('brick').append(new Option(v[0], k));
+const want = new URLSearchParams(location.search); if (PATTERNS[want.get('pattern')]) $('pattern').value = want.get('pattern'); for (const id of nums) { const v = want.get(id), e = $(id); if (v !== null && v !== '' && isFinite(v) && (!e.options || [...e.options].some((o) => o.value === v))) e.value = v; }
+function draw() {
+  const o = { pattern: $('pattern').value, brick: $('brick').value }, p = PATTERNS[o.pattern]; for (const id of nums) o[id] = +$(id).value;
+  const show = { brick: p.kind === 'brick', wall: !p.roof, win: !p.roof && o.windows > 0, door: !p.roof && o.doors > 0 }; for (const l of document.querySelectorAll('[data-for]')) l.hidden = !show[l.dataset.for]; $('hname').textContent = p.roof ? 'Length along the slope, m' : o.gable > 0 ? 'Height to the eaves, m' : 'Real height, m';
+  try { w = wall(o); paint($('c'), w); $('sheet').hidden = false;
+    $('info').textContent = `${w.W.toFixed(1)} x ${w.H.toFixed(1)} mm, ${(w.base + w.relief).toFixed(1)} mm thick${w.parts.some((q) => q.trim) ? ` (${(w.base + w.relief + Math.min(0.2, w.relief / 2)).toFixed(1)} mm at lintels and sills)` : ''}${w.copies > 1 ? `, ${w.copies} copies` : ''}${o.copies > w.copies ? ` (more do not fit on this bed)` : ''}.${w.grow > 1.02 ? ` The pattern is ${w.grow.toFixed(1)} times its real size, because this nozzle cannot print it smaller.` : ''}`;
+  } catch (e) { w = null; $('sheet').hidden = true; $('info').textContent = e.message; }
+  $('stl').disabled = $('easy').disabled = $('desk').disabled = !w;
+}
+const name = () => `${w.roof ? 'roof' : 'wall'}-${$('pattern').value}-1-${Math.round(w.scale)}.stl`;
+slicerButtons({ easy: $('easy'), desk: $('desk'), make: () => ({ bytes: toStl(wallBed(w)), name: name() }), say: (t) => { $('info').textContent = t; }, sourceName: 'Scale wall and roof maker' });
+$('stl').onclick = () => { const a = document.createElement('a'); try { a.href = URL.createObjectURL(new Blob([toStl(wallBed(w))], { type: 'model/stl' })); } catch (e) { $('info').textContent = e.message; return; } a.download = name(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); };
+$('f').onsubmit = (e) => e.preventDefault(); $('f').oninput = () => { clearTimeout(timer); timer = setTimeout(draw, 120); }; draw();
 </script>
 """, '2026-12-25')

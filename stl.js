@@ -50,7 +50,7 @@ const [a, b, c] = [t[i], t[i + 1], t[i + 2]];
 }
 /** Binary STL of the whole bed. */
 export function toStl(b) {
-  const tri = b.items.flatMap((it) => solid(it, b.H)), buf = new ArrayBuffer(84 + 50 * tri.length), v = new DataView(buf);
+  const tri = b.items.flatMap((it) => solid(it, b.H)).concat(b.extra || []), buf = new ArrayBuffer(84 + 50 * tri.length), v = new DataView(buf);
   [...`${b.name || `Flat scale people 1:${b.scale}`}, millimetres`].forEach((c, i) => v.setUint8(i, c.charCodeAt(0))); v.setUint32(80, tri.length, true);
   tri.forEach(([a, c, d], i) => {
     const u = [0, 1, 2].map((k) => c[k] - a[k]), w = [0, 1, 2].map((k) => d[k] - a[k]), n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n) || 1;
