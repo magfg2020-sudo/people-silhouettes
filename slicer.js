@@ -26,7 +26,7 @@ export function slicerButtons({ easy, desk, make, say, sourceName }) {
       say('Sending the file to Prusa…');
       const { bytes, name } = make();
       const j = await handOver(bytes, name, { sourceName, sourceUrl: location.origin + location.pathname });
-      if (open === 'easy') { if (tab) { tab.opener = null; tab.location = j.easyprint_url; } else location.href = j.easyprint_url; say('Opened in EasyPrint. It asks you to sign in to Prusa.'); }
+      if (open === 'easy') { if (tab) { tab.opener = null; tab.location = j.easyprint_url; } else location.href = j.easyprint_url; say('Opened in EasyPrint. It may ask you to sign in and to choose your printer.'); }
       else { location.href = j.prusaslicer_url; say('PrusaSlicer should open now. If nothing happens, it is not installed here: use Save STL.'); }
     } catch (e) { if (tab) tab.close(); say(`That did not work (${e.message}). Save STL works without it.`); }
     easy.disabled = desk.disabled = false;
