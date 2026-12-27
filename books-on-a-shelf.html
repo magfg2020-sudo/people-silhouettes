@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender: fill a bookshelf with books</title>
+<meta name="description" content="Fill a bookshelf in Blender with books of random width, height and colour, side by side with no gaps. A small Geometry Nodes setup and a free .blend file.">
+<link rel="canonical" href="https://magfg2020-sudo.github.io/people-silhouettes/books-on-a-shelf.html">
+<meta property="og:title" content="Blender: fill a bookshelf with books">
+<meta property="og:image" content="https://magfg2020-sudo.github.io/people-silhouettes/img/howto-books.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Blender: fill a bookshelf with books", "description": "Fill a bookshelf in Blender with books of random width, height and colour, side by side with no gaps. A small Geometry Nodes setup and a free .blend file.", "image": "https://magfg2020-sudo.github.io/people-silhouettes/img/howto-books.jpg", "datePublished": "2026-12-27"}</script>
+<style>
+body{margin:0;background:#f3f4f7;color:#14181f;font:1rem/1.6 system-ui,"Segoe UI",sans-serif}
+main{max-width:44rem;margin:0 auto;padding:0 1.25rem 4rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.12;letter-spacing:-.03em;margin:2.4rem 0 .6rem}
+h2{font-size:1.35rem;margin:2.2rem 0 .5rem}
+img{width:100%;height:auto;border-radius:6px;margin:1rem 0}
+li{margin:.4rem 0}.cols{columns:2 17rem}a{color:#a92817}.box{background:#fff;border-radius:8px;padding:.2rem 1.2rem .6rem;margin:2rem 0}
+:focus-visible{outline:3px solid #c8321f;outline-offset:2px}
+</style>
+</head>
+<body><main>
+<h1>Blender: fill a bookshelf with books</h1>
+<p>The hard part of a procedural bookshelf is that every book has another width, and still they must stand side by side. One node solves it: Accumulate Field adds up the widths, so each book knows where the one before it ends.</p>
+<img src="img/howto-books.jpg" width="1200" height="675" alt="A wooden bookcase in Blender with three full rows of coloured books">
+<p><a href="files/books-on-a-shelf.blend" download>Download the .blend file</a> (0.1 MB, Blender 4.2 or newer, free for any use). Length, thickness, height, depth and seed are fields in the modifier. Each shelf uses another seed.</p>
+<h2>The nodes</h2>
+<ol>
+<li><b>Enough points.</b> The Points node. For the count, divide the length of the shelf by the thinnest book and round up.</li>
+<li><b>A width for each book.</b> Random Value, for example 0.015 to 0.05 m.</li>
+<li><b>Where it stands.</b> Accumulate Field with that width as the value. <i>Trailing</i> is where the book starts and <i>Leading</i> is where it ends.</li>
+<li><b>A height.</b> A second Random Value with another seed, for example 0.18 to 0.29 m.</li>
+<li><b>Set Position.</b> X is Trailing plus half the width. Z is half the height. Y is half the depth.</li>
+<li><b>Remove what does not fit.</b> Delete Geometry, for all points where Leading is greater than the length of the shelf.</li>
+<li><b>Instance on Points</b> with a 1 m Cube. The scale is width, depth and height. Take 96 % of the width, and you see a thin line between the books.</li>
+</ol>
+<h2>Different colours</h2>
+<ol>
+<li>Random Value (0 to 1) into a Color Ramp set to Constant, with one step for each colour.</li>
+<li>Store Named Attribute, type Color, domain Instance, with the name <i>tint</i>.</li>
+<li>In the material, an Attribute node set to Instancer with the same name goes into Base Color.</li>
+</ol>
+<h2>If it goes wrong</h2>
+<ul>
+<li><b>Books stand inside each other:</b> the position and the scale use two different Random Value nodes. Take the width from the same one.</li>
+<li><b>Tall books are always thick:</b> both Random Value nodes have the same seed. Change one.</li>
+<li><b>A gap at the end of the row:</b> the next book did not fit. Try another seed.</li>
+<li><b>All shelves look the same:</b> give each one its own seed in the modifier.</li>
+</ul>
+<div class="box"><h2>Without nodes</h2>
+<p><a href="https://github.com/magfg2020-sudo/books-on-shelves">Books on Shelves</a> is our free add-on. Select a bookcase, press one button, and it finds the boards and fills them. The books have covers and pages, and some lean or lie in piles.</p></div>
+<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="scale-fences-3d-print.html">fences to 3D print</a>, <a href="scale-walls-3d-print.html">walls and roofs to 3D print</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. This page and the node setup were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.</p>
+</main></body>
+</html>

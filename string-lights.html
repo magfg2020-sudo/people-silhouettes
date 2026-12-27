@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender: string lights and hanging cables</title>
+<meta name="description" content="Hang string lights or cables in Blender with a real sag between the points: a small Geometry Nodes setup for the bulbs, colours and slack. Free .blend file.">
+<link rel="canonical" href="https://magfg2020-sudo.github.io/people-silhouettes/string-lights.html">
+<meta property="og:title" content="Blender: string lights and hanging cables">
+<meta property="og:image" content="https://magfg2020-sudo.github.io/people-silhouettes/img/howto-lights.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Blender: string lights and hanging cables", "description": "Hang string lights or cables in Blender with a real sag between the points: a small Geometry Nodes setup for the bulbs, colours and slack. Free .blend file.", "image": "https://magfg2020-sudo.github.io/people-silhouettes/img/howto-lights.jpg", "datePublished": "2026-12-27"}</script>
+<style>
+body{margin:0;background:#f3f4f7;color:#14181f;font:1rem/1.6 system-ui,"Segoe UI",sans-serif}
+main{max-width:44rem;margin:0 auto;padding:0 1.25rem 4rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.12;letter-spacing:-.03em;margin:2.4rem 0 .6rem}
+h2{font-size:1.35rem;margin:2.2rem 0 .5rem}
+img{width:100%;height:auto;border-radius:6px;margin:1rem 0}
+li{margin:.4rem 0}.cols{columns:2 17rem}a{color:#a92817}.box{background:#fff;border-radius:8px;padding:.2rem 1.2rem .6rem;margin:2rem 0}
+:focus-visible{outline:3px solid #c8321f;outline-offset:2px}
+</style>
+</head>
+<body><main>
+<h1>Blender: string lights and hanging cables</h1>
+<p>Draw a curve with one point where the cable is fixed. Geometry Nodes lets the cable sag between the points and hangs a bulb on it every few centimetres. Move a point later and everything follows.</p>
+<img src="img/howto-lights.jpg" width="1200" height="675" alt="Coloured bulbs on a dark cable that sags between three wooden posts">
+<p><a href="files/string-lights.blend" download>Download the .blend file</a> (0.1 MB, Blender 4.2 or newer, free for any use). Slack, distance, bulb size and cable thickness are fields in the modifier.</p>
+<h2>1. The curve</h2>
+<p>Add a curve, set its spline type to Poly, and put one point at every hook or post. Then add a Geometry Nodes modifier.</p>
+<h2>2. Let it sag</h2>
+<ol>
+<li><b>Subdivide Curve</b> with 15 cuts. Each piece between two hooks now has 16 parts.</li>
+<li><b>How far along is each point?</b> Index, divided by 16, then Math set to Fraction. This gives t, which runs from 0 to 1 between two hooks.</li>
+<li><b>How deep?</b> Multiply: &minus;4 &times; slack &times; t &times; (1 &minus; t). That is 0 at the hooks and exactly the slack in the middle.</li>
+<li><b>Set Position</b>, with that number as Z of the Offset (Combine XYZ).</li>
+</ol>
+<p>This is a parabola. A real cable hangs in a catenary, but at the small sag of string lights you cannot see the difference.</p>
+<h2>3. Hang the bulbs</h2>
+<ol>
+<li><b>Resample Curve</b>, mode Length, for example 0.35 m.</li>
+<li><b>Instance on Points</b> with an Ico Sphere. Move the sphere down a little with Transform Geometry first, so that it hangs under the cable.</li>
+<li><b>The cable:</b> Curve to Mesh from the curve before Resample Curve, so that it stays smooth, with a small Curve Circle as the profile.</li>
+<li><b>Finish</b> with Join Geometry.</li>
+</ol>
+<h2>4. Different colours</h2>
+<ol>
+<li>Random Value (0 to 1) into a Color Ramp set to Constant, with one step for each colour.</li>
+<li>Store Named Attribute, type Color, domain Instance, with the name <i>tint</i>, right after Instance on Points.</li>
+<li>In the bulb material, add an Attribute node. Set it to Instancer, type <i>tint</i>, and connect it to Base Color and Emission Color.</li>
+</ol>
+<h2>If it goes wrong</h2>
+<ul>
+<li><b>The cable sags in the wrong places:</b> the number you divide by has to be the cuts plus 1.</li>
+<li><b>The bulbs are white:</b> the emission is too strong for the view. Use about 1 to 2.</li>
+<li><b>The attribute gives black:</b> it is set to Geometry instead of Instancer, or the name is different.</li>
+<li><b>The bulbs hardly light the wall:</b> in Eevee, add a few point lights near them.</li>
+</ul>
+<div class="box"><h2>Without nodes</h2>
+<p><a href="https://github.com/magfg2020-sudo/string-lights">String Lights and Garlands</a> is our free add-on. Click from wall to wall and the lights hang: bulbs, fairy lights, paper lanterns, icicle lights, bunting and fir garlands. It also winds them around trees, and they can twinkle.</p></div>
+<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="scale-fences-3d-print.html">fences to 3D print</a>, <a href="scale-walls-3d-print.html">walls and roofs to 3D print</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. This page and the node setup were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.</p>
+</main></body>
+</html>

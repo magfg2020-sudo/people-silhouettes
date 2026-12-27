@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender: a gable roof and a hip roof with the right slope</title>
+<meta name="description" content="Model a gable or hip roof in Blender in about a minute: extrude, scale to a ridge, merge. With the numbers for any roof slope and a free .blend file.">
+<link rel="canonical" href="https://magfg2020-sudo.github.io/people-silhouettes/gable-and-hip-roof.html">
+<meta property="og:title" content="Blender: a gable roof and a hip roof with the right slope">
+<meta property="og:image" content="https://magfg2020-sudo.github.io/people-silhouettes/img/howto-roof.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Blender: a gable roof and a hip roof with the right slope", "description": "Model a gable or hip roof in Blender in about a minute: extrude, scale to a ridge, merge. With the numbers for any roof slope and a free .blend file.", "image": "https://magfg2020-sudo.github.io/people-silhouettes/img/howto-roof.jpg", "datePublished": "2026-12-27"}</script>
+<style>
+body{margin:0;background:#f3f4f7;color:#14181f;font:1rem/1.6 system-ui,"Segoe UI",sans-serif}
+main{max-width:44rem;margin:0 auto;padding:0 1.25rem 4rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.12;letter-spacing:-.03em;margin:2.4rem 0 .6rem}
+h2{font-size:1.35rem;margin:2.2rem 0 .5rem}
+img{width:100%;height:auto;border-radius:6px;margin:1rem 0}
+li{margin:.4rem 0}.cols{columns:2 17rem}a{color:#a92817}.box{background:#fff;border-radius:8px;padding:.2rem 1.2rem .6rem;margin:2rem 0}
+:focus-visible{outline:3px solid #c8321f;outline-offset:2px}
+</style>
+</head>
+<body><main>
+<h1>Blender: a gable roof and a hip roof with the right slope</h1>
+<p>Both roofs start from the top face of the house. Extrude it up, flatten it to a line, and merge the double points. Two small sums give you the slope you want.</p>
+<img src="img/howto-roof.jpg" width="1200" height="675" alt="Two simple houses in Blender, one with a gable roof and one with a hip roof">
+<p><a href="files/gable-and-hip-roof.blend" download>Download the .blend file</a> (0.1 MB, Blender 4.2 or newer, free for any use) with both houses: 8 by 5 m, slope 38 degrees.</p>
+<h2>Gable roof</h2>
+<p>The house is a box with its long side along X. Apply the scale first (Ctrl + A, Scale).</p>
+<ol>
+<li>In Edit Mode, select the top face.</li>
+<li>Press E and type the height of the roof. For a house 5 m wide with a slope of 38&deg; that is 1.953. The sum is below.</li>
+<li>Press S, Y, 0 and Enter. The face is now a line, the ridge.</li>
+<li>Press M and choose By Distance. This step matters: without it the ridge has double points and faces with no area.</li>
+</ol>
+<h2>Hip roof</h2>
+<p>Do the same, but make the ridge shorter before you merge. Press S, X and type (length &minus; width) / length. For 8 by 5 m that is 0.375. All four sides now have the same slope.</p>
+<p>If the house is square, the number is 0 and you get a pyramid.</p>
+<h2>The height for your slope</h2>
+<p>Height = half the width &times; tan(slope). You can type it into Blender while you extrude: press E, then =, then <code>tan(radians(38))*2.5</code>.</p>
+<ul>
+<li>15&deg;: 0.268 &times; half the width</li>
+<li>30&deg;: 0.577 &times; half the width</li>
+<li>38&deg;: 0.781 &times; half the width</li>
+<li>45&deg;: 1 &times; half the width</li>
+</ul>
+<h2>An overhang</h2>
+<p>Select only the roof faces, press P and choose Selection to make them an object of their own. Then scale that object up a little and give it a Solidify modifier for its thickness. Scaled by the same amount in all directions, the slope stays the same.</p>
+<h2>If it goes wrong</h2>
+<ul>
+<li><b>The ridge is not in the middle:</b> the pivot point is not Median Point, or more than the top face was selected.</li>
+<li><b>The ridge runs the short way:</b> use X and Y the other way round.</li>
+<li><b>Dark spots along the ridge:</b> double points. Select all, then M, By Distance.</li>
+</ul>
+<div class="box"><h2>For houses that are not a box</h2>
+<p><a href="https://github.com/magfg2020-sudo/roofs">Roofs</a> is our free add-on. Select the walls, also L-shaped ones, press a button and change slope, overhang and tiles whenever you like.</p></div>
+<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="scale-fences-3d-print.html">fences to 3D print</a>, <a href="scale-walls-3d-print.html">walls and roofs to 3D print</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. This page and the .blend file were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.</p>
+</main></body>
+</html>

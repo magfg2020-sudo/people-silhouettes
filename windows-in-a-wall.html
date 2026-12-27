@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blender: cut windows and doors into a wall</title>
+<meta name="description" content="Cut windows and doors into a wall in Blender with a Boolean modifier and one cutter for a whole row of windows. What to do when it fails. Free .blend file.">
+<link rel="canonical" href="https://magfg2020-sudo.github.io/people-silhouettes/windows-in-a-wall.html">
+<meta property="og:title" content="Blender: cut windows and doors into a wall">
+<meta property="og:image" content="https://magfg2020-sudo.github.io/people-silhouettes/img/howto-window.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Blender: cut windows and doors into a wall", "description": "Cut windows and doors into a wall in Blender with a Boolean modifier and one cutter for a whole row of windows. What to do when it fails. Free .blend file.", "image": "https://magfg2020-sudo.github.io/people-silhouettes/img/howto-window.jpg", "datePublished": "2026-12-27"}</script>
+<style>
+body{margin:0;background:#f3f4f7;color:#14181f;font:1rem/1.6 system-ui,"Segoe UI",sans-serif}
+main{max-width:44rem;margin:0 auto;padding:0 1.25rem 4rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.12;letter-spacing:-.03em;margin:2.4rem 0 .6rem}
+h2{font-size:1.35rem;margin:2.2rem 0 .5rem}
+img{width:100%;height:auto;border-radius:6px;margin:1rem 0}
+li{margin:.4rem 0}.cols{columns:2 17rem}a{color:#a92817}.box{background:#fff;border-radius:8px;padding:.2rem 1.2rem .6rem;margin:2rem 0}
+:focus-visible{outline:3px solid #c8321f;outline-offset:2px}
+</style>
+</head>
+<body><main>
+<h1>Blender: cut windows and doors into a wall</h1>
+<p>Use a box as a cutter and a Boolean modifier on the wall. The hole stays editable: move the box and the window moves. One box with an Array cuts a whole row.</p>
+<img src="img/howto-window.jpg" width="1200" height="675" alt="A plain wall in Blender with three equal windows and a door opening">
+<p><a href="files/windows-in-a-wall.blend" download>Download the .blend file</a> (0.1 MB, Blender 4.2 or newer, free for any use). The wall is 8 m long, 3 m high and 0.3 m thick.</p>
+<h2>One window</h2>
+<ol>
+<li>Add a cube and give it the size of the window, for example 1.2 m wide and 1.3 m high.</li>
+<li>Make it <b>thicker than the wall</b>, so that it sticks out on both sides.</li>
+<li>Select the wall and add a Boolean modifier. Choose Difference, and pick the cube as the object. Set the solver to Exact.</li>
+<li>For the cube: Object Properties, Viewport Display, Display As: Wire. Switch it off for renders as well, with the camera icon in the Outliner.</li>
+</ol>
+<h2>A row of windows</h2>
+<p>Give the cube an Array modifier with a constant offset, here 1.9 m along X and a count of 3. The Boolean on the wall cuts all of them.</p>
+<h2>A door</h2>
+<p>A second cube with its own Boolean modifier. Let it reach a little <b>below the floor</b>. If its bottom is at the same height as the bottom of the wall, a thin sheet can stay behind.</p>
+<h2>If it goes wrong</h2>
+<ul>
+<li><b>Nothing is cut:</b> the cube does not reach through the wall, or the Boolean has no object chosen.</li>
+<li><b>The wall disappears and the window stays:</b> the operation is Intersect, or the normals point inwards. In Edit Mode select all and press Shift + N, for both objects.</li>
+<li><b>Flickering or leftover faces:</b> a side of the cube lies exactly in a side of the wall. Make the cube a little bigger.</li>
+<li><b>Strange shadows on the wall:</b> smooth shading. Set the wall to flat with Shade Flat.</li>
+</ul>
+<h2>Apply it or keep it?</h2>
+<p>Keep the modifiers as long as the design can change. Apply them before you unwrap the wall by hand or export it to a program that does not read modifiers.</p>
+<div class="box"><h2>With frame, glass and handle</h2>
+<p><a href="https://github.com/magfg2020-sudo/doors-windows">Doors and Windows</a> is our free add-on. Click on a wall, and it cuts the hole and puts in the window or door. Change the size later and the hole follows.</p></div>
+<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="scale-fences-3d-print.html">fences to 3D print</a>, <a href="scale-walls-3d-print.html">walls and roofs to 3D print</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. This page and the .blend file were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.</p>
+</main></body>
+</html>

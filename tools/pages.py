@@ -20,7 +20,7 @@ table{border-collapse:collapse}td,th{padding:.3rem 1.4rem .3rem 0;text-align:lef
 APPS = {'scale-people-3d-print.html': 'w71Am7g', 'scale-fences-3d-print.html': 'qRyp67P', 'scale-walls-3d-print.html': 'AR492Zx'}
 SLICERS = '<button id="easy" type="button">Open in EasyPrint</button> <button id="desk" type="button">Open in PrusaSlicer</button>'
 def page(file, title, desc, img, alt, body, day='2026-12-24'):
-    made = 'This page and its files were made with the help of AI. The DXF files were checked in AutoCAD 2027.' if 'cad' in file else f'This page and the maker were made with the help of AI. {"Nothing leaves your computer unless you press one of the two slicer buttons: they send the finished file to Prusa, which keeps it for 30 minutes." if file in APPS else "Nothing you choose leaves your computer."}' if 'print' in file else 'This page and the add-on were made with the help of AI, and the add-on was tested in Blender 4.2 and 5.2.' if file == 'pigeons.html' else 'This page and the node setup were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.'
+    made = 'This page and its files were made with the help of AI. The DXF files were checked in AutoCAD 2027.' if 'cad' in file else f'This page and the maker were made with the help of AI. {"Nothing leaves your computer unless you press one of the two slicer buttons: they send the finished file to Prusa, which keeps it for 30 minutes." if file in APPS else "Nothing you choose leaves your computer."}' if 'print' in file else 'This page and the add-on were made with the help of AI, and the add-on was tested in Blender 4.2 and 5.2.' if file == 'pigeons.html' else 'This page and the .blend file were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.' if file in ('gable-and-hip-roof.html', 'windows-in-a-wall.html') else 'This page and the node setup were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.'
     ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": title, "description": desc, "image": B + img, "datePublished": day})
     app = f'<meta name="printables:app" content="https://www.printables.com/app/{APPS[file]}">\n' if file in APPS else ''
     open(file, 'w', encoding='utf8', newline='\n').write(f'''<!doctype html>
@@ -492,3 +492,135 @@ page('pigeons.html', 'Blender: pigeons on a roof, a sign or a wire', 'Free Blend
 <div class="box"><h2>Other birds</h2>
 <p><a href="birds.html">Perch</a> ($12) is the full version. It also has seagulls, crows and sparrows, birds on the ground, and flocks that fly along a curve.</p></div>
 ''', '2026-12-25')
+
+page('string-lights.html', 'Blender: string lights and hanging cables', 'Hang string lights or cables in Blender with a real sag between the points: a small Geometry Nodes setup for the bulbs, colours and slack. Free .blend file.', 'img/howto-lights.jpg', '', '''
+<p>Draw a curve with one point where the cable is fixed. Geometry Nodes lets the cable sag between the points and hangs a bulb on it every few centimetres. Move a point later and everything follows.</p>
+<img src="img/howto-lights.jpg" width="1200" height="675" alt="Coloured bulbs on a dark cable that sags between three wooden posts">
+<p><a href="files/string-lights.blend" download>Download the .blend file</a> (0.1 MB, Blender 4.2 or newer, free for any use). Slack, distance, bulb size and cable thickness are fields in the modifier.</p>
+<h2>1. The curve</h2>
+<p>Add a curve, set its spline type to Poly, and put one point at every hook or post. Then add a Geometry Nodes modifier.</p>
+<h2>2. Let it sag</h2>
+<ol>
+<li><b>Subdivide Curve</b> with 15 cuts. Each piece between two hooks now has 16 parts.</li>
+<li><b>How far along is each point?</b> Index, divided by 16, then Math set to Fraction. This gives t, which runs from 0 to 1 between two hooks.</li>
+<li><b>How deep?</b> Multiply: &minus;4 &times; slack &times; t &times; (1 &minus; t). That is 0 at the hooks and exactly the slack in the middle.</li>
+<li><b>Set Position</b>, with that number as Z of the Offset (Combine XYZ).</li>
+</ol>
+<p>This is a parabola. A real cable hangs in a catenary, but at the small sag of string lights you cannot see the difference.</p>
+<h2>3. Hang the bulbs</h2>
+<ol>
+<li><b>Resample Curve</b>, mode Length, for example 0.35 m.</li>
+<li><b>Instance on Points</b> with an Ico Sphere. Move the sphere down a little with Transform Geometry first, so that it hangs under the cable.</li>
+<li><b>The cable:</b> Curve to Mesh from the curve before Resample Curve, so that it stays smooth, with a small Curve Circle as the profile.</li>
+<li><b>Finish</b> with Join Geometry.</li>
+</ol>
+<h2>4. Different colours</h2>
+<ol>
+<li>Random Value (0 to 1) into a Color Ramp set to Constant, with one step for each colour.</li>
+<li>Store Named Attribute, type Color, domain Instance, with the name <i>tint</i>, right after Instance on Points.</li>
+<li>In the bulb material, add an Attribute node. Set it to Instancer, type <i>tint</i>, and connect it to Base Color and Emission Color.</li>
+</ol>
+<h2>If it goes wrong</h2>
+<ul>
+<li><b>The cable sags in the wrong places:</b> the number you divide by has to be the cuts plus 1.</li>
+<li><b>The bulbs are white:</b> the emission is too strong for the view. Use about 1 to 2.</li>
+<li><b>The attribute gives black:</b> it is set to Geometry instead of Instancer, or the name is different.</li>
+<li><b>The bulbs hardly light the wall:</b> in Eevee, add a few point lights near them.</li>
+</ul>
+<div class="box"><h2>Without nodes</h2>
+<p><a href="https://github.com/magfg2020-sudo/string-lights">String Lights and Garlands</a> is our free add-on. Click from wall to wall and the lights hang: bulbs, fairy lights, paper lanterns, icicle lights, bunting and fir garlands. It also winds them around trees, and they can twinkle.</p></div>
+''', '2026-12-27')
+
+page('books-on-a-shelf.html', 'Blender: fill a bookshelf with books', 'Fill a bookshelf in Blender with books of random width, height and colour, side by side with no gaps. A small Geometry Nodes setup and a free .blend file.', 'img/howto-books.jpg', '', '''
+<p>The hard part of a procedural bookshelf is that every book has another width, and still they must stand side by side. One node solves it: Accumulate Field adds up the widths, so each book knows where the one before it ends.</p>
+<img src="img/howto-books.jpg" width="1200" height="675" alt="A wooden bookcase in Blender with three full rows of coloured books">
+<p><a href="files/books-on-a-shelf.blend" download>Download the .blend file</a> (0.1 MB, Blender 4.2 or newer, free for any use). Length, thickness, height, depth and seed are fields in the modifier. Each shelf uses another seed.</p>
+<h2>The nodes</h2>
+<ol>
+<li><b>Enough points.</b> The Points node. For the count, divide the length of the shelf by the thinnest book and round up.</li>
+<li><b>A width for each book.</b> Random Value, for example 0.015 to 0.05 m.</li>
+<li><b>Where it stands.</b> Accumulate Field with that width as the value. <i>Trailing</i> is where the book starts and <i>Leading</i> is where it ends.</li>
+<li><b>A height.</b> A second Random Value with another seed, for example 0.18 to 0.29 m.</li>
+<li><b>Set Position.</b> X is Trailing plus half the width. Z is half the height. Y is half the depth.</li>
+<li><b>Remove what does not fit.</b> Delete Geometry, for all points where Leading is greater than the length of the shelf.</li>
+<li><b>Instance on Points</b> with a 1 m Cube. The scale is width, depth and height. Take 96 % of the width, and you see a thin line between the books.</li>
+</ol>
+<h2>Different colours</h2>
+<ol>
+<li>Random Value (0 to 1) into a Color Ramp set to Constant, with one step for each colour.</li>
+<li>Store Named Attribute, type Color, domain Instance, with the name <i>tint</i>.</li>
+<li>In the material, an Attribute node set to Instancer with the same name goes into Base Color.</li>
+</ol>
+<h2>If it goes wrong</h2>
+<ul>
+<li><b>Books stand inside each other:</b> the position and the scale use two different Random Value nodes. Take the width from the same one.</li>
+<li><b>Tall books are always thick:</b> both Random Value nodes have the same seed. Change one.</li>
+<li><b>A gap at the end of the row:</b> the next book did not fit. Try another seed.</li>
+<li><b>All shelves look the same:</b> give each one its own seed in the modifier.</li>
+</ul>
+<div class="box"><h2>Without nodes</h2>
+<p><a href="https://github.com/magfg2020-sudo/books-on-shelves">Books on Shelves</a> is our free add-on. Select a bookcase, press one button, and it finds the boards and fills them. The books have covers and pages, and some lean or lie in piles.</p></div>
+''', '2026-12-27')
+
+page('gable-and-hip-roof.html', 'Blender: a gable roof and a hip roof with the right slope', 'Model a gable or hip roof in Blender in about a minute: extrude, scale to a ridge, merge. With the numbers for any roof slope and a free .blend file.', 'img/howto-roof.jpg', '', '''
+<p>Both roofs start from the top face of the house. Extrude it up, flatten it to a line, and merge the double points. Two small sums give you the slope you want.</p>
+<img src="img/howto-roof.jpg" width="1200" height="675" alt="Two simple houses in Blender, one with a gable roof and one with a hip roof">
+<p><a href="files/gable-and-hip-roof.blend" download>Download the .blend file</a> (0.1 MB, Blender 4.2 or newer, free for any use) with both houses: 8 by 5 m, slope 38 degrees.</p>
+<h2>Gable roof</h2>
+<p>The house is a box with its long side along X. Apply the scale first (Ctrl + A, Scale).</p>
+<ol>
+<li>In Edit Mode, select the top face.</li>
+<li>Press E and type the height of the roof. For a house 5 m wide with a slope of 38&deg; that is 1.953. The sum is below.</li>
+<li>Press S, Y, 0 and Enter. The face is now a line, the ridge.</li>
+<li>Press M and choose By Distance. This step matters: without it the ridge has double points and faces with no area.</li>
+</ol>
+<h2>Hip roof</h2>
+<p>Do the same, but make the ridge shorter before you merge. Press S, X and type (length &minus; width) / length. For 8 by 5 m that is 0.375. All four sides now have the same slope.</p>
+<p>If the house is square, the number is 0 and you get a pyramid.</p>
+<h2>The height for your slope</h2>
+<p>Height = half the width &times; tan(slope). You can type it into Blender while you extrude: press E, then =, then <code>tan(radians(38))*2.5</code>.</p>
+<ul>
+<li>15&deg;: 0.268 &times; half the width</li>
+<li>30&deg;: 0.577 &times; half the width</li>
+<li>38&deg;: 0.781 &times; half the width</li>
+<li>45&deg;: 1 &times; half the width</li>
+</ul>
+<h2>An overhang</h2>
+<p>Select only the roof faces, press P and choose Selection to make them an object of their own. Then scale that object up a little and give it a Solidify modifier for its thickness. Scaled by the same amount in all directions, the slope stays the same.</p>
+<h2>If it goes wrong</h2>
+<ul>
+<li><b>The ridge is not in the middle:</b> the pivot point is not Median Point, or more than the top face was selected.</li>
+<li><b>The ridge runs the short way:</b> use X and Y the other way round.</li>
+<li><b>Dark spots along the ridge:</b> double points. Select all, then M, By Distance.</li>
+</ul>
+<div class="box"><h2>For houses that are not a box</h2>
+<p><a href="https://github.com/magfg2020-sudo/roofs">Roofs</a> is our free add-on. Select the walls, also L-shaped ones, press a button and change slope, overhang and tiles whenever you like.</p></div>
+''', '2026-12-27')
+
+page('windows-in-a-wall.html', 'Blender: cut windows and doors into a wall', 'Cut windows and doors into a wall in Blender with a Boolean modifier and one cutter for a whole row of windows. What to do when it fails. Free .blend file.', 'img/howto-window.jpg', '', '''
+<p>Use a box as a cutter and a Boolean modifier on the wall. The hole stays editable: move the box and the window moves. One box with an Array cuts a whole row.</p>
+<img src="img/howto-window.jpg" width="1200" height="675" alt="A plain wall in Blender with three equal windows and a door opening">
+<p><a href="files/windows-in-a-wall.blend" download>Download the .blend file</a> (0.1 MB, Blender 4.2 or newer, free for any use). The wall is 8 m long, 3 m high and 0.3 m thick.</p>
+<h2>One window</h2>
+<ol>
+<li>Add a cube and give it the size of the window, for example 1.2 m wide and 1.3 m high.</li>
+<li>Make it <b>thicker than the wall</b>, so that it sticks out on both sides.</li>
+<li>Select the wall and add a Boolean modifier. Choose Difference, and pick the cube as the object. Set the solver to Exact.</li>
+<li>For the cube: Object Properties, Viewport Display, Display As: Wire. Switch it off for renders as well, with the camera icon in the Outliner.</li>
+</ol>
+<h2>A row of windows</h2>
+<p>Give the cube an Array modifier with a constant offset, here 1.9 m along X and a count of 3. The Boolean on the wall cuts all of them.</p>
+<h2>A door</h2>
+<p>A second cube with its own Boolean modifier. Let it reach a little <b>below the floor</b>. If its bottom is at the same height as the bottom of the wall, a thin sheet can stay behind.</p>
+<h2>If it goes wrong</h2>
+<ul>
+<li><b>Nothing is cut:</b> the cube does not reach through the wall, or the Boolean has no object chosen.</li>
+<li><b>The wall disappears and the window stays:</b> the operation is Intersect, or the normals point inwards. In Edit Mode select all and press Shift + N, for both objects.</li>
+<li><b>Flickering or leftover faces:</b> a side of the cube lies exactly in a side of the wall. Make the cube a little bigger.</li>
+<li><b>Strange shadows on the wall:</b> smooth shading. Set the wall to flat with Shade Flat.</li>
+</ul>
+<h2>Apply it or keep it?</h2>
+<p>Keep the modifiers as long as the design can change. Apply them before you unwrap the wall by hand or export it to a program that does not read modifiers.</p>
+<div class="box"><h2>With frame, glass and handle</h2>
+<p><a href="https://github.com/magfg2020-sudo/doors-windows">Doors and Windows</a> is our free add-on. Click on a wall, and it cuts the hole and puts in the window or door. Change the size later and the hole follows.</p></div>
+''', '2026-12-27')
