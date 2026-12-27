@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to make a triangle roof in Roblox Studio</title>
+<meta name="description" content="A gable roof in Roblox Studio with an exact fit: the sizes and angles for two slabs and the wedges under them, and a free script that builds it on your house.">
+<link rel="canonical" href="https://magfg2020-sudo.github.io/people-silhouettes/roblox-triangle-roof.html">
+<meta property="og:title" content="How to make a triangle roof in Roblox Studio">
+<meta property="og:image" content="https://magfg2020-sudo.github.io/people-silhouettes/img/howto-roblox-roof.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to make a triangle roof in Roblox Studio", "description": "A gable roof in Roblox Studio with an exact fit: the sizes and angles for two slabs and the wedges under them, and a free script that builds it on your house.", "image": "https://magfg2020-sudo.github.io/people-silhouettes/img/howto-roblox-roof.jpg", "datePublished": "2026-12-27"}</script>
+<style>
+body{margin:0;background:#f3f4f7;color:#14181f;font:1rem/1.6 system-ui,"Segoe UI",sans-serif}
+main{max-width:44rem;margin:0 auto;padding:0 1.25rem 4rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.12;letter-spacing:-.03em;margin:2.4rem 0 .6rem}
+h2{font-size:1.35rem;margin:2.2rem 0 .5rem}
+img{width:100%;height:auto;border-radius:6px;margin:1rem 0}
+li{margin:.4rem 0}.cols{columns:2 17rem}a{color:#a92817}.box{background:#fff;border-radius:8px;padding:.2rem 1.2rem .6rem;margin:2rem 0}
+:focus-visible{outline:3px solid #c8321f;outline-offset:2px}
+</style>
+</head>
+<body><main>
+<h1>How to make a triangle roof in Roblox Studio</h1>
+<p>A triangle roof, also called a gable roof, is two flat slabs that lean on each other, with a triangle of wall under each end. Turning the slabs by eye leaves gaps at the top. With three small sums it fits the first time, or let the script below do them.</p>
+<img src="img/howto-roblox-roof.jpg" width="1200" height="675" alt="Two houses in Roblox Studio with red triangle roofs, one with plaster walls and one with white planks">
+<h2>Build it by hand</h2>
+<p>Example: a house 18 studs wide, a roof angle of 35 degrees, slabs 0.6 thick that stick out 1.5 studs past the wall. Half the width is 9.</p>
+<ol>
+<li><b>How high is the roof?</b> Half width x tan(angle) = 9 x 0.700 = <b>6.3</b> studs above the walls.</li>
+<li><b>The triangles.</b> A triangle is two wedges, back to back. Insert a Wedge, size <b>1 x 6.3 x 9</b>: wall thickness, roof height, half width. Put it on top of the end wall with the high side in the middle, copy it, and turn the copy by 180 degrees. Do the same at the other end.</li>
+<li><b>How long is a slab?</b> (Half width + how far it sticks out) / cos(angle) = 10.5 / 0.819 = 12.8. Add thickness x tan(angle) = 0.4, so that the two slabs meet at the top without a gap: <b>13.2</b>.</li>
+<li><b>The slabs.</b> A part of <b>13.2 x 0.6 x the length of the house + 3</b>. Turn it by 35 degrees and lay it on the wedges. Copy it, and turn the copy by 180 degrees around the vertical axis for the other side.</li>
+</ol>
+<h2>Or use the script</h2>
+<p>It works on a house made of one block, turned any way. The ridge runs along the longer side, and the triangles take the colour and material of the house.</p>
+<ol>
+<li>Select the block.</li>
+<li>Open the Command Bar. If you do not see it, look for "Command Bar" in the View or Window menu.</li><li>Paste the script and press Ctrl + Enter.</li>
+</ol>
+<div class="code"><button type="button" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=>this.textContent='Copied')">Copy the script</button><pre>local PITCH, OVERHANG, THICK = 35, 1.5, 0.6 -- degrees (45 at most), studs, studs
+
+local house = game:GetService(&quot;Selection&quot;):Get()[1]
+assert(house and house:IsA(&quot;BasePart&quot;), &quot;Select the block of your house first&quot;)
+local size, turn = house.Size, CFrame.new()
+if size.X &gt; size.Z then -- the ridge runs along the longer side
+	size, turn = Vector3.new(size.Z, size.Y, size.X), CFrame.Angles(0, math.rad(90), 0)
+end
+local top = house.CFrame * turn * CFrame.new(0, size.Y / 2, 0)
+local a, half = math.rad(PITCH), size.X / 2
+local rise = half * math.tan(a)
+local roof = Instance.new(&quot;Model&quot;)
+roof.Name = &quot;Roof&quot;
+
+local function add(class, s, cf, like)
+	local p = Instance.new(class)
+	p.Anchored, p.Size, p.CFrame, p.TopSurface = true, s, cf, Enum.SurfaceType.Smooth
+	p.Color, p.Material = like and like.Color or Color3.fromRGB(150, 62, 44), like and like.Material or Enum.Material.RoofShingles
+	p.Parent = roof
+end
+
+local length = (half + OVERHANG) / math.cos(a) + THICK * math.tan(a)
+for _, side in { 0, math.pi } do
+	-- the slab lies on the wall edge and reaches over the ridge by THICK * tan(PITCH)
+	local ridge = top * CFrame.Angles(0, side, 0) * CFrame.new(0, rise, 0) * CFrame.Angles(0, 0, -a)
+	add(&quot;Part&quot;, Vector3.new(length, THICK, size.Z + 2 * OVERHANG), ridge * CFrame.new(length / 2 - THICK * math.tan(a), THICK / 2, 0))
+	for _, z in { size.Z / 2 - 0.5, 0.5 - size.Z / 2 } do -- two wedges make one triangle
+		add(&quot;WedgePart&quot;, Vector3.new(1, rise, half), top * CFrame.Angles(0, side, 0) * CFrame.new(half / 2, rise / 2, z) * CFrame.Angles(0, math.rad(-90), 0), house)
+	end
+end
+roof.Parent = workspace</pre></div>
+<style>.code{position:relative;margin:1rem 0}.code button{font:600 .95rem system-ui,sans-serif;color:#fff;background:#a92817;border:0;border-radius:6px;padding:.6rem 1rem;margin:0 0 .6rem;cursor:pointer}pre{background:#14181f;color:#e8ebf0;border-radius:8px;padding:1rem;overflow:auto;max-height:24rem;font:.82rem/1.5 ui-monospace,Consolas,monospace;margin:0;tab-size:4}</style>
+<p>If your house is made of four separate walls, put a temporary block over them, as wide and long as the house and with its top level with the walls. Run the script on it, then delete the block.</p>
+<h2>Which angle?</h2>
+<ul>
+<li><b>15 to 25 degrees</b> looks modern or southern.</li>
+<li><b>30 to 45 degrees</b> is the ordinary house.</li>
+<li><b>Above 45 degrees</b> the end of one slab would show through the other with this script, so it is made for 45 at most.</li>
+</ul>
+<h2>If it goes wrong</h2>
+<ul>
+<li><b>Flickering at the walls:</b> the triangle and the wall overlap. The wedge has to stand on the wall, not inside it.</li>
+<li><b>The slab moves when you turn it:</b> it turns around its middle. Turn it first and move it after.</li>
+<li><b>Snapping makes it jump:</b> set the move snap to a small number such as 0.1, or type the values into the Properties window.</li>
+</ul>
+<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="scale-fences-3d-print.html">fences to 3D print</a>, <a href="scale-walls-3d-print.html">walls and roofs to 3D print</a>, <a href="blender.html">Blender add-ons</a>, <a href="roblox-fence-on-terrain.html">Roblox fences</a> and <a href="roblox-triangle-roof.html">roofs</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. This page and the script were made with the help of AI, and the script was tested in Roblox Studio in December 2026. Not made or approved by Roblox.</p>
+</main></body>
+</html>

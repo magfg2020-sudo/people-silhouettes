@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roblox Studio: make a fence that follows the terrain</title>
+<meta name="description" content="Put a fence over hills in Roblox Studio: every post stands upright on the ground and the rails run from post to post. A free script to paste, explained.">
+<link rel="canonical" href="https://magfg2020-sudo.github.io/people-silhouettes/roblox-fence-on-terrain.html">
+<meta property="og:title" content="Roblox Studio: make a fence that follows the terrain">
+<meta property="og:image" content="https://magfg2020-sudo.github.io/people-silhouettes/img/howto-roblox-fence.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Roblox Studio: make a fence that follows the terrain", "description": "Put a fence over hills in Roblox Studio: every post stands upright on the ground and the rails run from post to post. A free script to paste, explained.", "image": "https://magfg2020-sudo.github.io/people-silhouettes/img/howto-roblox-fence.jpg", "datePublished": "2026-12-27"}</script>
+<style>
+body{margin:0;background:#f3f4f7;color:#14181f;font:1rem/1.6 system-ui,"Segoe UI",sans-serif}
+main{max-width:44rem;margin:0 auto;padding:0 1.25rem 4rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.12;letter-spacing:-.03em;margin:2.4rem 0 .6rem}
+h2{font-size:1.35rem;margin:2.2rem 0 .5rem}
+img{width:100%;height:auto;border-radius:6px;margin:1rem 0}
+li{margin:.4rem 0}.cols{columns:2 17rem}a{color:#a92817}.box{background:#fff;border-radius:8px;padding:.2rem 1.2rem .6rem;margin:2rem 0}
+:focus-visible{outline:3px solid #c8321f;outline-offset:2px}
+</style>
+</head>
+<body><main>
+<h1>Roblox Studio: make a fence that follows the terrain</h1>
+<p>Copying a fence piece over a hill leaves gaps under it, or tilts the posts. The way around it: find the ground under every post with a ray, stand the post there upright, then run the rails from post to post. This script does it for you.</p>
+<img src="img/howto-roblox-fence.jpg" width="1200" height="675" alt="A wooden fence running over two green hills in Roblox Studio, with two red marker parts along the line">
+<h2>Use the script</h2>
+<ol>
+<li>Place a part where the fence starts, one at every corner, and one where it ends. They are only markers, like the red ones in the picture. Their height above or below the ground does not matter much: the ray starts 200 studs above them.</li>
+<li>Select the markers in the order the fence should run: click the first, then hold Ctrl and click the others.</li>
+<li>Open the Command Bar. If you do not see it, look for "Command Bar" in the View or Window menu.</li><li>Paste the script and press Ctrl + Enter.</li>
+<li>Delete the markers.</li>
+</ol>
+<div class="code"><button type="button" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=>this.textContent='Copied')">Copy the script</button><pre>local EVERY, HEIGHT = 7, 3.5 -- studs between posts, height of the fence
+local COLOR, MATERIAL = Color3.fromRGB(116, 82, 54), Enum.Material.Wood
+
+local marks = game:GetService(&quot;Selection&quot;):Get() -- the marker parts, in the order you clicked them
+assert(#marks &gt;= 2, &quot;Select two or more marker parts, in order&quot;)
+local params = RaycastParams.new()
+params.FilterDescendantsInstances = marks -- the ray must not hit the markers
+local fence = Instance.new(&quot;Model&quot;)
+fence.Name = &quot;Fence&quot;
+
+local function add(name, size, cf)
+	local p = Instance.new(&quot;Part&quot;)
+	p.Name, p.Anchored, p.Size, p.CFrame, p.Color, p.Material = name, true, size, cf, COLOR, MATERIAL
+	p.TopSurface, p.Parent = Enum.SurfaceType.Smooth, fence
+end
+
+local before
+for i = 1, #marks - 1 do
+	local a, b = marks[i].Position, marks[i + 1].Position
+	local flat = Vector3.new(b.X - a.X, 0, b.Z - a.Z)
+	local count = math.max(1, math.ceil(flat.Magnitude / EVERY))
+	for k = if i == 1 then 0 else 1, count do
+		local p = a:Lerp(b, k / count)
+		local hit = workspace:Raycast(Vector3.new(p.X, p.Y + 200, p.Z), Vector3.new(0, -1000, 0), params)
+		if hit then
+			local foot = hit.Position
+			add(&quot;Post&quot;, Vector3.new(0.6, HEIGHT + 1, 0.6), CFrame.lookAt(foot, foot + flat) * CFrame.new(0, HEIGHT / 2 - 0.5, 0))
+			if before then
+				for _, h in { 0.3, 0.6, 0.9 } do
+					local up = Vector3.new(0, HEIGHT * h, 0)
+					local from, to = before + up, foot + up
+					add(&quot;Rail&quot;, Vector3.new(0.25, 0.45, (to - from).Magnitude), CFrame.lookAt((from + to) / 2, to))
+				end
+			end
+			before = foot
+		else
+			before = nil -- no ground here: leave a gap
+		end
+	end
+end
+fence.Parent = workspace</pre></div>
+<style>.code{position:relative;margin:1rem 0}.code button{font:600 .95rem system-ui,sans-serif;color:#fff;background:#a92817;border:0;border-radius:6px;padding:.6rem 1rem;margin:0 0 .6rem;cursor:pointer}pre{background:#14181f;color:#e8ebf0;border-radius:8px;padding:1rem;overflow:auto;max-height:24rem;font:.82rem/1.5 ui-monospace,Consolas,monospace;margin:0;tab-size:4}</style>
+<h2>Change the look</h2>
+<ul>
+<li><b>EVERY</b> is the biggest distance between two posts. The real distance is a little smaller, so that every stretch between two markers divides evenly.</li>
+<li><b>HEIGHT</b> is the height above the ground. Each post also goes 1 stud into the ground, so no gap shows on steep slopes.</li>
+<li><b>0.3, 0.6, 0.9</b> are the heights of the three rails. Take one out for a two-rail fence.</li>
+<li><b>COLOR</b> and <b>MATERIAL</b> are at the top. <code>Enum.Material.Metal</code> with a dark grey makes an iron fence.</li>
+</ul>
+<h2>How it works</h2>
+<p><code>workspace:Raycast</code> shoots straight down and gives back the point where it hits the ground. The post is turned only around the vertical axis, towards the next marker: that is what keeps it upright on a slope. A rail is one part, as long as the distance between two points, and <code>CFrame.lookAt</code> turns it from one to the other.</p>
+<h2>If it goes wrong</h2>
+<ul>
+<li><b>The fence stands on a roof or in a tree:</b> the ray takes the first thing it meets. Add those models to the list: <code>params.FilterDescendantsInstances = { marks[1], marks[2], workspace.Trees }</code>. All your markers must stay in it.</li>
+<li><b>The fence zigzags:</b> the markers were selected in another order. Undo or delete the fence, and select them one by one again. A box selection does not keep your order.</li>
+<li><b>The rails cut through a hilltop:</b> the posts are too far apart. Make EVERY smaller.</li>
+<li><b>"Select two or more marker parts":</b> the selection was lost before the script ran.</li>
+</ul>
+<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="scale-fences-3d-print.html">fences to 3D print</a>, <a href="scale-walls-3d-print.html">walls and roofs to 3D print</a>, <a href="blender.html">Blender add-ons</a>, <a href="roblox-fence-on-terrain.html">Roblox fences</a> and <a href="roblox-triangle-roof.html">roofs</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. This page and the script were made with the help of AI, and the script was tested in Roblox Studio in December 2026. Not made or approved by Roblox.</p>
+</main></body>
+</html>

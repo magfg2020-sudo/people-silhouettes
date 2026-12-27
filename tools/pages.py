@@ -20,7 +20,7 @@ table{border-collapse:collapse}td,th{padding:.3rem 1.4rem .3rem 0;text-align:lef
 APPS = {'scale-people-3d-print.html': 'w71Am7g', 'scale-fences-3d-print.html': 'qRyp67P', 'scale-walls-3d-print.html': 'AR492Zx'}
 SLICERS = '<button id="easy" type="button">Open in EasyPrint</button> <button id="desk" type="button">Open in PrusaSlicer</button>'
 def page(file, title, desc, img, alt, body, day='2026-12-24'):
-    made = 'This page and its files were made with the help of AI. The DXF files were checked in AutoCAD 2027.' if 'cad' in file else f'This page and the maker were made with the help of AI. {"Nothing leaves your computer unless you press one of the two slicer buttons: they send the finished file to Prusa, which keeps it for 30 minutes." if file in APPS else "Nothing you choose leaves your computer."}' if 'print' in file else 'This page and the add-on were made with the help of AI, and the add-on was tested in Blender 4.2 and 5.2.' if file == 'pigeons.html' else 'This page and the .blend file were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.' if file in ('gable-and-hip-roof.html', 'windows-in-a-wall.html') else 'This page and the node setup were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.'
+    made = 'This page and the script were made with the help of AI, and the script was tested in Roblox Studio in December 2026. Not made or approved by Roblox.' if 'roblox' in file else 'This page and its files were made with the help of AI. The DXF files were checked in AutoCAD 2027.' if 'cad' in file else f'This page and the maker were made with the help of AI. {"Nothing leaves your computer unless you press one of the two slicer buttons: they send the finished file to Prusa, which keeps it for 30 minutes." if file in APPS else "Nothing you choose leaves your computer."}' if 'print' in file else 'This page and the add-on were made with the help of AI, and the add-on was tested in Blender 4.2 and 5.2.' if file == 'pigeons.html' else 'This page and the .blend file were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.' if file in ('gable-and-hip-roof.html', 'windows-in-a-wall.html') else 'This page and the node setup were made with the help of AI, and the file was tested in Blender 4.2 and 5.2.'
     ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": title, "description": desc, "image": B + img, "datePublished": day})
     app = f'<meta name="printables:app" content="https://www.printables.com/app/{APPS[file]}">\n' if file in APPS else ''
     open(file, 'w', encoding='utf8', newline='\n').write(f'''<!doctype html>
@@ -41,7 +41,7 @@ def page(file, title, desc, img, alt, body, day='2026-12-24'):
 <body><main>
 <h1>{title}</h1>
 {body.strip()}
-<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="scale-fences-3d-print.html">fences to 3D print</a>, <a href="scale-walls-3d-print.html">walls and roofs to 3D print</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. {made}</p>
+<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="scale-fences-3d-print.html">fences to 3D print</a>, <a href="scale-walls-3d-print.html">walls and roofs to 3D print</a>, <a href="blender.html">Blender add-ons</a>, <a href="roblox-fence-on-terrain.html">Roblox fences</a> and <a href="roblox-triangle-roof.html">roofs</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. {made}</p>
 </main></body>
 </html>
 ''')
@@ -624,3 +624,74 @@ page('windows-in-a-wall.html', 'Blender: cut windows and doors into a wall', 'Cu
 <div class="box"><h2>With frame, glass and handle</h2>
 <p><a href="https://github.com/magfg2020-sudo/doors-windows">Doors and Windows</a> is our free add-on. Click on a wall, and it cuts the hole and puts in the window or door. Change the size later and the hole follows.</p></div>
 ''', '2026-12-27')
+
+# ---------- Roblox. The plugin links go in when the plugins are public on the Creator Store. ----------
+import html
+ROOF_PLUGIN = FENCE_PLUGIN = None
+def script(name):
+    return f'''<div class="code"><button type="button" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=>this.textContent='Copied')">Copy the script</button><pre>{html.escape(open(f'tools/roblox/{name}.luau', encoding='utf8').read().strip())}</pre></div>
+<style>.code{{position:relative;margin:1rem 0}}.code button{{font:600 .95rem system-ui,sans-serif;color:#fff;background:#a92817;border:0;border-radius:6px;padding:.6rem 1rem;margin:0 0 .6rem;cursor:pointer}}pre{{background:#14181f;color:#e8ebf0;border-radius:8px;padding:1rem;overflow:auto;max-height:24rem;font:.82rem/1.5 ui-monospace,Consolas,monospace;margin:0;tab-size:4}}</style>'''
+RUN = '<li>Open the Command Bar. If you do not see it, look for "Command Bar" in the View or Window menu.</li><li>Paste the script and press Ctrl + Enter.</li>'
+page('roblox-fence-on-terrain.html', 'Roblox Studio: make a fence that follows the terrain', 'Put a fence over hills in Roblox Studio: every post stands upright on the ground and the rails run from post to post. A free script to paste, explained.', 'img/howto-roblox-fence.jpg', '', f'''
+<p>Copying a fence piece over a hill leaves gaps under it, or tilts the posts. The way around it: find the ground under every post with a ray, stand the post there upright, then run the rails from post to post. This script does it for you.</p>
+<img src="img/howto-roblox-fence.jpg" width="1200" height="675" alt="A wooden fence running over two green hills in Roblox Studio, with two red marker parts along the line">
+<h2>Use the script</h2>
+<ol>
+<li>Place a part where the fence starts, one at every corner, and one where it ends. They are only markers, like the red ones in the picture. Their height above or below the ground does not matter much: the ray starts 200 studs above them.</li>
+<li>Select the markers in the order the fence should run: click the first, then hold Ctrl and click the others.</li>
+{RUN}
+<li>Delete the markers.</li>
+</ol>
+{script('fence')}
+<h2>Change the look</h2>
+<ul>
+<li><b>EVERY</b> is the biggest distance between two posts. The real distance is a little smaller, so that every stretch between two markers divides evenly.</li>
+<li><b>HEIGHT</b> is the height above the ground. Each post also goes 1 stud into the ground, so no gap shows on steep slopes.</li>
+<li><b>0.3, 0.6, 0.9</b> are the heights of the three rails. Take one out for a two-rail fence.</li>
+<li><b>COLOR</b> and <b>MATERIAL</b> are at the top. <code>Enum.Material.Metal</code> with a dark grey makes an iron fence.</li>
+</ul>
+<h2>How it works</h2>
+<p><code>workspace:Raycast</code> shoots straight down and gives back the point where it hits the ground. The post is turned only around the vertical axis, towards the next marker: that is what keeps it upright on a slope. A rail is one part, as long as the distance between two points, and <code>CFrame.lookAt</code> turns it from one to the other.</p>
+<h2>If it goes wrong</h2>
+<ul>
+<li><b>The fence stands on a roof or in a tree:</b> the ray takes the first thing it meets. Add those models to the list: <code>params.FilterDescendantsInstances = {{ marks[1], marks[2], workspace.Trees }}</code>. All your markers must stay in it.</li>
+<li><b>The fence zigzags:</b> the markers were selected in another order. Undo or delete the fence, and select them one by one again. A box selection does not keep your order.</li>
+<li><b>The rails cut through a hilltop:</b> the posts are too far apart. Make EVERY smaller.</li>
+<li><b>"Select two or more marker parts":</b> the selection was lost before the script ran.</li>
+</ul>
+''' + (f'''<div class="box"><h2>Without the script</h2>
+<p><a href="{FENCE_PLUGIN}">Railing and Fence Generator</a> is our free Studio plugin. Click from corner to corner and the fence is there, in six styles, on floors, stairs and hills. Click a section to open a gate, and change the height or the posts later.</p></div>''' if FENCE_PLUGIN else ''), '2026-12-27')
+
+page('roblox-triangle-roof.html', 'How to make a triangle roof in Roblox Studio', 'A gable roof in Roblox Studio with an exact fit: the sizes and angles for two slabs and the wedges under them, and a free script that builds it on your house.', 'img/howto-roblox-roof.jpg', '', f'''
+<p>A triangle roof, also called a gable roof, is two flat slabs that lean on each other, with a triangle of wall under each end. Turning the slabs by eye leaves gaps at the top. With three small sums it fits the first time, or let the script below do them.</p>
+<img src="img/howto-roblox-roof.jpg" width="1200" height="675" alt="Two houses in Roblox Studio with red triangle roofs, one with plaster walls and one with white planks">
+<h2>Build it by hand</h2>
+<p>Example: a house 18 studs wide, a roof angle of 35 degrees, slabs 0.6 thick that stick out 1.5 studs past the wall. Half the width is 9.</p>
+<ol>
+<li><b>How high is the roof?</b> Half width x tan(angle) = 9 x 0.700 = <b>6.3</b> studs above the walls.</li>
+<li><b>The triangles.</b> A triangle is two wedges, back to back. Insert a Wedge, size <b>1 x 6.3 x 9</b>: wall thickness, roof height, half width. Put it on top of the end wall with the high side in the middle, copy it, and turn the copy by 180 degrees. Do the same at the other end.</li>
+<li><b>How long is a slab?</b> (Half width + how far it sticks out) / cos(angle) = 10.5 / 0.819 = 12.8. Add thickness x tan(angle) = 0.4, so that the two slabs meet at the top without a gap: <b>13.2</b>.</li>
+<li><b>The slabs.</b> A part of <b>13.2 x 0.6 x the length of the house + 3</b>. Turn it by 35 degrees and lay it on the wedges. Copy it, and turn the copy by 180 degrees around the vertical axis for the other side.</li>
+</ol>
+<h2>Or use the script</h2>
+<p>It works on a house made of one block, turned any way. The ridge runs along the longer side, and the triangles take the colour and material of the house.</p>
+<ol>
+<li>Select the block.</li>
+{RUN}
+</ol>
+{script('roof')}
+<p>If your house is made of four separate walls, put a temporary block over them, as wide and long as the house and with its top level with the walls. Run the script on it, then delete the block.</p>
+<h2>Which angle?</h2>
+<ul>
+<li><b>15 to 25 degrees</b> looks modern or southern.</li>
+<li><b>30 to 45 degrees</b> is the ordinary house.</li>
+<li><b>Above 45 degrees</b> the end of one slab would show through the other with this script, so it is made for 45 at most.</li>
+</ul>
+<h2>If it goes wrong</h2>
+<ul>
+<li><b>Flickering at the walls:</b> the triangle and the wall overlap. The wedge has to stand on the wall, not inside it.</li>
+<li><b>The slab moves when you turn it:</b> it turns around its middle. Turn it first and move it after.</li>
+<li><b>Snapping makes it jump:</b> set the move snap to a small number such as 0.1, or type the values into the Properties window.</li>
+</ul>
+''' + (f'''<div class="box"><h2>L-shaped house?</h2>
+<p>There the slabs have to be cut where the two roofs meet. <a href="{ROOF_PLUGIN}">Roof Generator</a> is our free Studio plugin for that. Select the walls, press one button, and an L, T or U shaped house gets its roof, gable or hip.</p></div>''' if ROOF_PLUGIN else ''), '2026-12-27')
