@@ -1,0 +1,5 @@
+// Makes the ready-made paper houses in files/. Run from the site folder: node tools/paper.mjs
+import { writeFileSync } from 'node:fs'; import { gables } from '../paper-roof.js'; import { paperHouse, PLANS, bestScale, shapes, toPdf } from '../paper-house.js';
+const base = { pitch: 45, overhang: 0.4, windows: true, tiles: true, chimney: true, base: true }, S = [30, 35, 40, 43.5, 45, 48, 50, 55, 60, 66, 72, 76, 80, 87, 93, 100, 110, 120];
+const LIST = [['cottage', [[0, 0], [7, 0], [7, 5], [0, 5]], 1, 'straw', 1], ['cottage-colour-in', [[0, 0], [7, 0], [7, 5], [0, 5]], 1, 'none', 1], ['house-l', PLANS.ell[1], 2, 'red', 3], ['house-cross', PLANS.cross[1], 1, 'blue', 3]];
+for (const [name, plan, storeys, colour, most] of LIST) for (const paper of ['a4', 'letter']) { const o = { ...base, plan, speed: gables(plan), storeys, colour, paper }; o.scale = bestScale(o, S, most); const h = paperHouse(o), f = `files/paper-${name}-${paper}.pdf`; writeFileSync(f, toPdf(shapes(h))); console.log(f, `1:${o.scale}`, h.sheets.length, 'sheets', h.bare, 'joints without flap'); }

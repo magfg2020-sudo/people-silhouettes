@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper house maker: print, cut and fold any floor plan</title>
+<meta name="description" content="Draw a floor plan and get a paper house to print, cut and fold, with a roof that fits. Gables or hips, windows, chimney, any model scale. Free PDF, no sign-up.">
+<link rel="canonical" href="https://magfg2020-sudo.github.io/people-silhouettes/paper-house.html">
+<meta property="og:title" content="Paper house maker: print, cut and fold any floor plan">
+<meta property="og:description" content="Draw a floor plan and get a paper house to print, cut and fold, with a roof that fits. Gables or hips, windows, chimney, any model scale. Free PDF, no sign-up.">
+<meta property="og:image" content="https://magfg2020-sudo.github.io/people-silhouettes/img/paper-house.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Paper house maker", "url": "https://magfg2020-sudo.github.io/people-silhouettes/paper-house.html", "description": "Draw a floor plan and get a paper house to print, cut and fold, with a roof that fits. Gables or hips, windows, chimney, any model scale. Free PDF, no sign-up.", "image": "https://magfg2020-sudo.github.io/people-silhouettes/img/paper-house.jpg", "applicationCategory": "DesignApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<style>
+body{margin:0;background:#f3f4f7;color:#14181f;font:1rem/1.6 system-ui,"Segoe UI",sans-serif}
+main{max-width:44rem;margin:0 auto;padding:0 1.25rem 4rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.12;letter-spacing:-.03em;margin:2.4rem 0 .6rem}
+h2{font-size:1.35rem;margin:2.2rem 0 .5rem}
+img{width:100%;height:auto;border-radius:6px;margin:1rem 0}
+li{margin:.4rem 0}.cols{columns:2 17rem}a{color:#a92817}.box{background:#fff;border-radius:8px;padding:.2rem 1.2rem .6rem;margin:2rem 0}
+:focus-visible{outline:3px solid #c8321f;outline-offset:2px}
+</style>
+</head>
+<body><main>
+<h1>Paper house maker</h1>
+<p>Paint a floor plan, and get a house to print, cut and fold. The roof fits every plan, also an L, a T or a cross. Free for any use, no sign-up.</p>
+<div class="two">
+<div><p class="lab"><b>1. Floor plan</b> <label>Start with <select id="shape"></select></label></p>
+<svg id="plan" role="application" aria-label="Floor plan. Drag over the squares to add or remove floor. Click a wall to change its roof."></svg>
+<p class="small">One square is 1 m. Drag to add or remove floor. Click a wall to switch it between a pointed gable (red) and a sloping roof.</p></div>
+<div><p class="lab"><b>2. Your house</b> <button id="play" type="button">Fold it</button></p>
+<canvas id="view" role="img" aria-label="The house in 3D, folded from the printed sheets. Drag to turn it."></canvas>
+<input id="fold" type="range" min="0" max="1" step="0.005" value="1" aria-label="From flat sheets to the finished house"></div>
+</div>
+<form id="f" class="tool">
+<label>Roof<select id="roof"><option value="gable">Gables on short ends</option><option value="hip">Sloping on all sides</option><option value="own" hidden>My own choice</option></select></label>
+<label>Roof angle<select id="pitch"><option>20</option><option>25</option><option>30</option><option>35</option><option selected>40</option><option>45</option><option>50</option><option>55</option><option>60</option></select></label>
+<label>Floors<select id="storeys"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+<label>Size<select id="scale"><option value="handy" selected>Handy, up to 3 sheets</option><option value="one">All on one sheet</option><option value="fit">As large as fits</option><option value="220">1:220 (Z)</option><option value="160">1:160 (N)</option><option value="148">1:148 (N, UK)</option><option value="120">1:120 (TT)</option><option value="100">1:100</option><option value="87">1:87 (H0)</option><option value="76">1:76 (00)</option><option value="72">1:72</option><option value="64">1:64 (S)</option><option value="50">1:50</option><option value="48">1:48</option><option value="43.5">1:43.5 (0)</option></select></label>
+<label>Paper<select id="paper"></select></label>
+<label>Colours<select id="colour"></select></label>
+<label class="tick"><input id="windows" type="checkbox" checked>Windows and door</label>
+<label class="tick"><input id="tiles" type="checkbox" checked>Roof tiles</label>
+<label class="tick"><input id="chimney" type="checkbox" checked>Chimney</label>
+<label class="tick"><input id="base" type="checkbox" checked>Ground</label>
+</form>
+<p class="acts"><button id="pdf" class="red" type="button">Save PDF</button> <button id="svg" type="button">Save SVG</button></p>
+<p id="info" role="status"></p>
+<div id="sheets"></div>
+<noscript><p>The maker needs JavaScript. The finished houses below work without it.</p></noscript>
+<h2>Ready-made houses</h2>
+<p><img src="img/paper-house.jpg" width="1200" height="675" alt="Three paper houses folded from printed sheets: an L-shaped house, a cross-shaped house and a small cottage"></p>
+<p class="small">Computer picture: the printed sheets of this maker, folded on screen.</p>
+<ul>
+<li><b>Small cottage</b>, one sheet: PDF for <a href="files/paper-cottage-a4.pdf" download>A4</a> or <a href="files/paper-cottage-letter.pdf" download>Letter</a>, or <a href="files/paper-cottage-colour-in-a4.pdf" download>to colour in (A4)</a>, <a href="files/paper-cottage-colour-in-letter.pdf" download>(Letter)</a></li>
+<li><b>L-shaped house</b>: PDF for <a href="files/paper-house-l-a4.pdf" download>A4</a> or <a href="files/paper-house-l-letter.pdf" download>Letter</a></li>
+<li><b>Cross-shaped house</b>: PDF for <a href="files/paper-house-cross-a4.pdf" download>A4</a> or <a href="files/paper-house-cross-letter.pdf" download>Letter</a></li>
+</ul>
+<h2>How to put it together</h2>
+<ol>
+<li><b>Print</b> at 100 % or "actual size", not "fit to page". Card of 160 to 200 g/m² (60 to 75 lb cover) folds well and stands up by itself. Check with a ruler that the line at the bottom of the sheet is 50 mm long.</li>
+<li><b>Score the fold lines</b> with an empty ballpoint pen and a ruler. The folds get sharp that way.</li>
+<li><b>Cut</b> along the full lines. The white flaps with a dashed line belong to the part: they are for glue.</li>
+<li><b>Fold.</b> Long dashes fold away from you, dots fold towards you.</li>
+<li><b>Glue the walls</b> into a ring. Every flap has a number, and the edge it belongs to has the same number.</li>
+<li><b>Glue the roof</b> the same way, then set it on the flaps at the top of the walls. Put the chimney on the ridge and the house on the ground sheet.</li>
+</ol>
+<h2>For model railways and architecture models</h2>
+<ul>
+<li>Choose a scale and one square is one real metre. A floor is 2.8 m high, a door 2.1 m.</li>
+<li>For thicker card, print on paper and glue it on, or save the SVG for a cutting machine. The maker does not add anything for the thickness of the material.</li>
+<li>Only the roof is what you need? Print the house and use the roof sheet: it is a true-size pattern of every roof side, with hips and valleys.</li>
+</ul>
+<h2>What to know</h2>
+<ul>
+<li>Every part must fit on one sheet. If the scale is too large, the maker says so. A3 or Tabloid paper gives larger houses.</li>
+<li>Few plans leave a roof edge without room for a flap. It then has a number on both sides: close it with tape from inside.</li>
+<li>We checked by computer that the parts of hundreds of floor plans fold up without gaps. We have not built one by hand yet. <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us how it went.</a></li>
+</ul>
+<div class="box"><h2>People for your house</h2>
+<p><a href="scale-people-to-print.html">Print people at the same scale</a>, free. Prefer plastic? <a href="scale-walls-3d-print.html">Walls and roofs to 3D print</a>. And in <a href="https://magfg2020-sudo.github.io/raise-the-roof-web/">Raise the Roof</a>, our free browser game, you build such houses for a small town.</p></div>
+<style>
+.tool{display:flex;flex-wrap:wrap;gap:.7rem 1rem;margin:1.4rem 0 .9rem}.tool label{display:grid;gap:.2rem;font-size:.85rem;color:#566070}.tool label[hidden]{display:none}
+.tool select,.tool input,.acts button{font:inherit;font-size:1rem;color:#14181f;background:#fff;border:1px solid #d3d8e0;border-radius:6px;height:2.5rem;padding:0 .7rem}.tool input{width:6rem}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem;margin:0}.acts button{font-weight:600;cursor:pointer}.acts .red{background:#c8321f;border-color:#c8321f;color:#fff}
+#info{color:#566070;min-height:1.6em;margin:.6rem 0}#sheet{background:#fff;border:1px solid #d3d8e0}#sheet svg,#sheet img{display:block;width:100%;height:auto;margin:0;border-radius:0}
+table{border-collapse:collapse}td,th{padding:.3rem 1.4rem .3rem 0;text-align:left;border-bottom:1px solid #d3d8e0}
+</style>
+<style>
+main{max-width:60rem}main>p,main>ul,main>ol{max-width:44rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1.4rem;margin:1.4rem 0 0}.two svg,.two canvas{display:block;width:100%;aspect-ratio:4/3;border:1px solid #d3d8e0;border-radius:6px;background:#fff;touch-action:none}.two canvas{cursor:grab;touch-action:pan-y}
+.lab{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:0 0 .5rem;min-height:2.4rem}.lab select,.lab button{font:inherit;color:#14181f;background:#fff;border:1px solid #d3d8e0;border-radius:6px;height:2.3rem;padding:0 .7rem}.lab button{font-weight:600;cursor:pointer}
+#fold{width:100%;margin:.7rem 0 0;accent-color:#c8321f}.small{font-size:.9rem;color:#566070;margin:.5rem 0}.tool .tick{display:flex;align-items:center;gap:.45rem;align-self:end;height:2.5rem;font-size:1rem;color:#14181f}.tool .tick input{width:1.2rem;height:1.2rem;accent-color:#c8321f}
+#sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:1rem}#sheets svg{display:block;width:100%;height:auto;border:1px solid #d3d8e0}
+</style>
+<script type="module">
+import { PAPERS, COLOURS, PLANS, paperHouse, bestScale, shapes, toSvg, toPdf } from './paper-house.js'; import { gables } from './paper-roof.js'; import { cellsOf, outline, COLS, ROWS } from './paper-plan.js'; import { View } from './paper-view.js';
+const $ = (id) => document.getElementById(id), view = new View($('view')), SCALES = [...$('scale').options].map((o) => +o.value).filter(Boolean).concat([25, 30, 35, 40, 56, 60, 66, 80, 93, 110, 130, 140, 180, 200, 250, 300, 400]);
+for (const [k, v] of Object.entries(PLANS)) $('shape').append(new Option(v[0], k)); $('shape').append(new Option('My own plan', 'own')); $('shape').lastChild.hidden = true; for (const [k, v] of Object.entries(PAPERS)) $('paper').append(new Option(v[0], k)); for (const [k, v] of Object.entries(COLOURS)) $('colour').append(new Option(v[0], k)); $('colour').value = 'red';
+if (/^(en-US|en-CA|es-MX|fr-CA)/.test(navigator.language)) $('paper').value = 'letter'; const want = new URLSearchParams(location.search); $('shape').value = PLANS[want.get('plan')] ? want.get('plan') : 'ell'; for (const k of ['paper', 'colour', 'scale', 'storeys', 'pitch', 'roof']) if ([...$(k).options].some((o) => o.value === want.get(k))) $(k).value = want.get(k);
+let cells, plan, at, speed, house, pages, timer, raf;
+function preset() { const p = PLANS[$('shape').value][1]; cells = cellsOf(p); plan = p; at = [Math.floor((COLS - Math.max(...p.map((a) => a[0]))) / 2), Math.floor((ROWS - Math.max(...p.map((a) => a[1]))) / 2)]; setRoof(); }
+function setRoof() { if ($('roof').value === 'own') $('roof').value = 'gable'; speed = $('roof').value === 'hip' ? plan.map(() => 1) : gables(plan); }
+function drawPlan(problem) {
+  const y = (v) => ROWS - v; let s = ''; for (const c of cells) s += `<rect x="${c % COLS}" y="${ROWS - 1 - Math.floor(c / COLS)}" width="1.02" height="1.02" fill="${problem ? '#f3d9d4' : '#dfe6ee'}"/>`;
+  s += `<path d="${Array.from({ length: COLS + 1 }, (_, i) => `M${i} 0V${ROWS}`).join('')}${Array.from({ length: ROWS + 1 }, (_, i) => `M0 ${i}H${COLS}`).join('')}" stroke="#d3d8e0" stroke-width=".03" fill="none"/>`;
+  if (!problem) plan.forEach((a, i) => { const b = plan[(i + 1) % plan.length], p = [at[0] + a[0], y(at[1] + a[1]), at[0] + b[0], y(at[1] + b[1])]; s += `<line x1="${p[0]}" y1="${p[1]}" x2="${p[2]}" y2="${p[3]}" stroke="${speed[i] ? '#14181f' : '#c8321f'}" stroke-width=".16" stroke-linecap="round"/>`; });
+  $('plan').setAttribute('viewBox', `-.1 -.1 ${COLS + 0.2} ${ROWS + 0.2}`); $('plan').innerHTML = s;
+}
+function build() {
+  const o = { plan, speed, storeys: +$('storeys').value, pitch: +$('pitch').value, overhang: 0.4, paper: $('paper').value, colour: $('colour').value, windows: $('windows').checked, tiles: $('tiles').checked, chimney: $('chimney').checked, base: $('base').checked }, want = $('scale').value;
+  try {
+    const most = { handy: 3, one: 1, fit: Infinity }[want]; o.scale = most ? bestScale(o, SCALES, most) : +want; if (!o.scale) throw new Error('This house is too large for the paper. Take a larger paper or a smaller floor plan.');
+    try { house = paperHouse(o); } catch (e) { if (!e.tooBig) throw e; const s = bestScale(o, SCALES); throw new Error(`At 1:${o.scale} a part is larger than the paper.${s ? ` The largest that fits is 1:${s}.` : ''} You can also choose a larger paper.`); }
+    pages = shapes(house); view.set(house, pages); $('sheets').innerHTML = pages.map(toSvg).join(''); const x = plan.map((p) => p[0]), z = plan.map((p) => p[1]), mm = (v) => Math.round(v * house.k);
+    $('info').textContent = `Scale 1:${+house.scale.toFixed(1)}. Finished house ${mm(Math.max(...x) - Math.min(...x))} x ${mm(Math.max(...z) - Math.min(...z))} mm, ${mm(house.H + house.roof.top)} mm high. ${pages.length} sheet${pages.length > 1 ? 's' : ''}.${house.bare ? ` ${house.bare} roof edge${house.bare > 1 ? 's have' : ' has'} no room for a flap: use tape from inside.` : ''}`;
+    $('pdf').disabled = $('svg').disabled = false;
+  } catch (e) { $('info').textContent = e.message; $('pdf').disabled = $('svg').disabled = true; $('sheets').innerHTML = ''; if (!e.message) throw e; }
+}
+const later = () => { clearTimeout(timer); timer = setTimeout(build, 60); };
+// painting the plan
+let mode = null, last = null; const cellAt = (e) => { const r = $('plan').getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * (COLS + 0.2) - 0.1, y = ROWS - (((e.clientY - r.top) / r.height) * (ROWS + 0.2) - 0.1); return [x, y]; };
+const wallAt = ([x, y]) => { let best = null, d = 0.28; plan.forEach((a, i) => { const b = plan[(i + 1) % plan.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), px = x - at[0] - a[0], py = y - at[1] - a[1], u = (px * (b[0] - a[0]) + py * (b[1] - a[1])) / l, v = Math.abs(px * (b[1] - a[1]) - py * (b[0] - a[0])) / l; if (u > 0.2 && u < l - 0.2 && v < d) { d = v; best = i; } }); return best; };
+function flip([x, y]) { const c = Math.floor(x) + Math.floor(y) * COLS; if (x < 0 || y < 0 || x >= COLS || y >= ROWS || cells.has(c) === (mode === 'add')) return; if (mode === 'add') cells.add(c); else cells.delete(c); const o = outline(cells); if (o.problem) { drawPlan(true); $('info').textContent = o.problem; $('pdf').disabled = $('svg').disabled = true; clearTimeout(timer); return; } plan = o.plan; at = [o.x0, o.y0]; $('shape').value = 'own'; setRoof(); drawPlan(); later(); }
+$('plan').addEventListener('pointerdown', (e) => { const p = cellAt(e), broken = outline(cells).problem, w = broken ? null : wallAt(p); e.preventDefault(); if (w !== null) { speed = speed.slice(); speed[w] = speed[w] ? 0 : 1; const n = plan.length; if (!speed[w] && (!speed[(w + n - 1) % n] || !speed[(w + 1) % n])) { speed[(w + n - 1) % n] = 1; speed[(w + 1) % n] = 1; } $('roof').value = 'own'; drawPlan(); later(); return; } $('plan').setPointerCapture(e.pointerId); last = p; mode = cells.has(Math.floor(p[0]) + Math.floor(p[1]) * COLS) ? 'cut' : 'add'; flip(p); });
+$('plan').addEventListener('pointermove', (e) => { if (!mode) return; const p = cellAt(e), n = Math.ceil(Math.hypot(p[0] - last[0], p[1] - last[1]) * 3) || 1; for (let i = 1; i <= n; i++) flip([last[0] + ((p[0] - last[0]) * i) / n, last[1] + ((p[1] - last[1]) * i) / n]); last = p; }); for (const n of ['pointerup', 'pointercancel']) $('plan').addEventListener(n, () => { mode = null; });
+$('shape').onchange = () => { preset(); drawPlan(); build(); }; $('f').onsubmit = (e) => e.preventDefault(); $('f').onchange = (e) => { if (e.target.id === 'roof') { setRoof(); drawPlan(); } build(); };
+function play(ms = 5200) { cancelAnimationFrame(raf); const t0 = performance.now(); const step = (now) => { const t = Math.max(0, Math.min(1, (now - t0) / ms)); view.t = t; $('fold').value = t; view.draw(); if (t < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); }
+$('play').onclick = () => play(); $('fold').oninput = () => { cancelAnimationFrame(raf); view.t = +$('fold').value; view.draw(); }; window.addEventListener('resize', () => view.draw());
+const save = (data, type, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 10000); }, name = () => `paper-house-1-${Math.round(house.scale)}`;
+$('pdf').onclick = () => save(toPdf(pages), 'application/pdf', `${name()}.pdf`); $('svg').onclick = () => pages.forEach((p, i) => setTimeout(() => save(toSvg(p), 'image/svg+xml', `${name()}-sheet-${i + 1}.svg`), i * 400));
+preset(); drawPlan(); build(); window.paperHouseView = view;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) play();
+</script>
+<p>More free things: <a href="./">silhouettes</a>, <a href="people-cad-blocks.html">CAD blocks</a>, <a href="scale-people-to-print.html">people to print for models</a>, <a href="scale-people-3d-print.html">people to 3D print</a>, <a href="scale-fences-3d-print.html">fences to 3D print</a>, <a href="scale-walls-3d-print.html">walls and roofs to 3D print</a>, <a href="blender.html">Blender add-ons</a>. Something unclear or wrong? <a href="https://github.com/magfg2020-sudo/people-silhouettes/issues">Tell us on GitHub</a>. This page and the maker were made with the help of AI. Nothing leaves your computer.</p>
+</main></body>
+</html>
