@@ -627,7 +627,8 @@ page('windows-in-a-wall.html', 'Blender: cut windows and doors into a wall', 'Cu
 
 # ---------- Roblox. The plugin links go in when the plugins are public on the Creator Store. ----------
 import html
-ROOF_PLUGIN = FENCE_PLUGIN = None
+ROOF_PLUGIN = "https://create.roblox.com/store/asset/119918557742725"
+FENCE_PLUGIN = "https://create.roblox.com/store/asset/91726618891694"
 def script(name):
     return f'''<div class="code"><button type="button" onclick="navigator.clipboard.writeText(this.nextElementSibling.textContent).then(()=>this.textContent='Copied')">Copy the script</button><pre>{html.escape(open(f'tools/roblox/{name}.luau', encoding='utf8').read().strip())}</pre></div>
 <style>.code{{position:relative;margin:1rem 0}}.code button{{font:600 .95rem system-ui,sans-serif;color:#fff;background:#a92817;border:0;border-radius:6px;padding:.6rem 1rem;margin:0 0 .6rem;cursor:pointer}}pre{{background:#14181f;color:#e8ebf0;border-radius:8px;padding:1rem;overflow:auto;max-height:24rem;font:.82rem/1.5 ui-monospace,Consolas,monospace;margin:0;tab-size:4}}</style>'''
